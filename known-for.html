@@ -1382,14 +1382,6 @@
         <a href="#plants" class="nav-hide-sm">Plants</a>
         <a href="#archive" class="nav-hide-sm">Archive</a>
         <a href="index.html" class="nav-pill">Portfolio ↗</a>
-        <button class="nav-music-btn" id="navMusicBtn" type="button" aria-label="Turn music on" title="Turn music on">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 18V5l12-2v13"></path>
-            <circle cx="6" cy="18" r="3"></circle>
-            <circle cx="18" cy="16" r="3"></circle>
-          </svg>
-          <span class="slash" aria-hidden="true"></span>
-        </button>
       </nav>
     </div>
   </header>
@@ -2136,7 +2128,6 @@
     const npNext = document.getElementById('npNext');
     const npSongText = document.getElementById('npSongText');
     const npSongLink = document.getElementById('npSongLink');
-    const navMusicBtn = document.getElementById('navMusicBtn');
     const deckMusicBtn = document.getElementById('deckMusicBtn');
     const recordYtPlayer = document.getElementById('recordYtPlayer');
 
@@ -2165,12 +2156,11 @@
         }
       }
       const label = isMusicOn ? 'Turn music off (' + (rec ? rec.songLabel : '') + ')' : 'Turn music on';
-      [navMusicBtn, deckMusicBtn].forEach(btn => {
-        if (!btn) return;
-        btn.classList.toggle('is-playing', isMusicOn);
-        btn.setAttribute('aria-label', isMusicOn ? 'Turn music off' : 'Turn music on');
-        btn.title = label;
-      });
+      if (deckMusicBtn) {
+        deckMusicBtn.classList.toggle('is-playing', isMusicOn);
+        deckMusicBtn.setAttribute('aria-label', isMusicOn ? 'Turn music off' : 'Turn music on');
+        deckMusicBtn.title = label;
+      }
     }
 
     function setMusicEnabled(enabled) {
@@ -2187,14 +2177,12 @@
       }
     }
 
-    [navMusicBtn, deckMusicBtn].forEach(btn => {
-      if (btn) {
-        btn.addEventListener('click', () => {
-          tickSound();
-          setMusicEnabled(!isMusicOn);
-        });
-      }
-    });
+    if (deckMusicBtn) {
+      deckMusicBtn.addEventListener('click', () => {
+        tickSound();
+        setMusicEnabled(!isMusicOn);
+      });
+    }
 
     function buildShelf() {
       shelfEl.innerHTML = '';
