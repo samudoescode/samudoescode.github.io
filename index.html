@@ -133,6 +133,83 @@
       border-color: rgba(145, 115, 215, 0.4);
     }
 
+    /* Email Copied Tooltip Badge & Toast */
+    .titlebar .tb-menu a.tb-icon-only {
+      position: relative !important;
+    }
+    .nav-copied-badge {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: #9173D7;
+      color: #ffffff;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+    }
+    .nav-copied-badge::before {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 4px;
+      border-style: solid;
+      border-color: transparent transparent #9173D7 transparent;
+    }
+    .nav-copied-badge.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .clipboard-toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(18, 18, 20, 0.96);
+      border: 1px solid #9173D7;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7), 0 0 20px rgba(145, 115, 215, 0.3);
+      color: #ffffff;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 99999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .clipboard-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+    .clipboard-toast svg {
+      color: #9173D7;
+      flex-shrink: 0;
+    }
+
+    /* Know Me window email copied state */
+    .about-pill-item.is-copied {
+      color: #E30000 !important;
+      font-weight: 900 !important;
+      text-decoration: none !important;
+    }
+
     /* ---- View mode toggle (Switch to Desktop Mode) ---- */
     .tb-view {
       display: inline-flex;
@@ -1939,11 +2016,13 @@
     <nav class="tb-menu">
       <a href="#work" class="is-active">Work</a>
       <a href="#about">About</a>
+      <a href="known-for.html">Known For</a>
       <a href="https://drive.google.com/file/d/17c98mvWmZVNqtjBSgb9D-Epj7hKCwrb2/view?usp=sharing" target="_blank" rel="noopener" class="tb-icon-only" aria-label="Resume" title="Resume">
         <svg width="20" height="22" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="0.65" y="0.65" width="10.7" height="12.7" rx="1.35" stroke="currentColor" stroke-width="1.3"/><line x1="2.8" y1="4.5" x2="9.2" y2="4.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><line x1="2.8" y1="7" x2="9.2" y2="7" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><line x1="2.8" y1="9.5" x2="6.5" y2="9.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
       </a>
-      <a href="mailto:saumyadimri28@gmail.com" class="tb-icon-only" aria-label="Email" title="Email">
+      <a href="#copy-email" class="tb-icon-only tb-copy-email" id="navEmailBtn" aria-label="Copy email saumyadimri28@gmail.com" title="Copy email (saumyadimri28@gmail.com)">
         <svg width="22" height="18" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="0.65" y="0.65" width="12.7" height="9.7" rx="1.35" stroke="currentColor" stroke-width="1.3"/><path d="M1.2 1.8L7 6.4L12.8 1.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="nav-copied-badge" id="navEmailBadge">Copied!</span>
       </a>
     </nav>
     <button class="tb-view" id="viewToggle" aria-label="Switch to desktop mode" title="Switch to desktop mode">
@@ -2166,6 +2245,7 @@
     <a href="https://www.linkedin.com/in/saumyadimri/" target="_blank" rel="noopener"><span class="platform">LinkedIn</span> /saumyadimri</a>
     <a href="https://drive.google.com/file/d/17c98mvWmZVNqtjBSgb9D-Epj7hKCwrb2/view?usp=sharing" target="_blank" rel="noopener"><span class="platform">Resume</span> View PDF ↗</a>
     <a href="https://saumyadimri.framer.website/" target="_blank" rel="noopener"><span class="platform">Framer (old)</span> saumyadimri</a>
+    <a href="known-for.html"><span class="platform">Capstone</span> KNOWN FOR ______ ↗</a>
     <a href="#" onclick="document.documentElement.dataset.view='desktop';localStorage.setItem('view','desktop');return false;" style="cursor:pointer;"><span class="platform">Easter egg</span> Switch to desktop mode</a>
   </div>
 </section>
@@ -2285,7 +2365,7 @@
         <div class="about-pill-container">
           <span class="about-pill-item">Lvl 22</span>
           <span class="about-pill-item">UI/UX Designer</span>
-          <a href="mailto:saumyadimri28@gmail.com" class="about-pill-item">email me</a>
+          <a href="#copy-email" class="about-pill-item" id="aboutEmailPill" title="Click to copy email">email me</a>
         </div>
       </div>
     </div>
@@ -3387,6 +3467,111 @@ Currently trying to rekindle passion in life. When not buried 8 feet deep in thi
 
     // Initial state: show desktop home
     showDesktopHome();
+  })();
+
+  // ── Copy Email to Clipboard Feature (Scroll mode navbar + Desktop Know Me window) ──
+  (function initEmailCopy() {
+    const EMAIL = 'saumyadimri28@gmail.com';
+
+    // Create toast element once
+    let toast = document.getElementById('clipboardToast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'clipboardToast';
+      toast.className = 'clipboard-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      toast.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>' + EMAIL + ' copied to clipboard!</span>';
+      document.body.appendChild(toast);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      if (toast) {
+        toast.querySelector('span').textContent = msg || (EMAIL + ' copied to clipboard!');
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2500);
+      }
+    }
+
+    function copyToClipboard(text) {
+      return new Promise((resolve) => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(resolve).catch(() => {
+            fallbackCopy(text);
+            resolve();
+          });
+        } else {
+          fallbackCopy(text);
+          resolve();
+        }
+      });
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.top = '0';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {}
+    }
+
+    // 1. Top nav email icon (scroll mode)
+    const navEmailBtn = document.getElementById('navEmailBtn');
+    const navEmailBadge = document.getElementById('navEmailBadge');
+    let badgeTimer = null;
+
+    if (navEmailBtn) {
+      navEmailBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        copyToClipboard(EMAIL).then(() => {
+          if (navEmailBadge) {
+            navEmailBadge.classList.add('is-visible');
+            clearTimeout(badgeTimer);
+            badgeTimer = setTimeout(() => {
+              navEmailBadge.classList.remove('is-visible');
+            }, 2000);
+          }
+          showToast(EMAIL + ' copied to clipboard! ✓');
+        });
+      });
+    }
+
+    // 2. Desktop Know Me window: "email me" pill
+    const aboutEmailPill = document.getElementById('aboutEmailPill');
+    let pillTimer = null;
+
+    if (aboutEmailPill) {
+      aboutEmailPill.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof window.playClickSound === 'function') {
+          window.playClickSound();
+        }
+        copyToClipboard(EMAIL).then(() => {
+          aboutEmailPill.textContent = 'copied! ✓';
+          aboutEmailPill.classList.add('is-copied');
+          clearTimeout(pillTimer);
+          pillTimer = setTimeout(() => {
+            aboutEmailPill.textContent = 'email me';
+            aboutEmailPill.classList.remove('is-copied');
+          }, 2000);
+          showToast(EMAIL + ' copied to clipboard! ✓');
+        });
+      });
+    }
   })();
 
   // ── Interactive Physics-Based Dot Grid (Top-Right Hero) ──

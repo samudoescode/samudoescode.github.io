@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KNOWN FOR ______ — Saumya Dimri · DD473 Capstone</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%239173D7'/%3E%3C/svg%3E">
+  <meta name="description" content="DD473 Capstone Project by Saumya Dimri: KNOWN FOR making feelings tangible. Research-led interaction design, I Was Going to Study Plants, whimsical clay, tiger tapestry, travel watercolors, and digital worlds." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Doto:wght@100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0b0b0d;
+      --surface-2: #121216;
+      --ink: #f4f1ea;
+      --ink-soft: #a9a49b;
+      --ink-faint: #68645d;
+      --rule: rgba(244, 241, 234, 0.12);
+      --rule-strong: rgba(244, 241, 234, 0.24);
+      --purple: #9173D7;
+      --purple-soft: rgba(145, 115, 215, 0.16);
+      --orange: #E38A35;
+      --teal: #4DA6A3;
+      --pink: #C47B92;
+      --cream: #FCF8D1;
+      --brown: #4D371A;
+      --green: #67E896;
+      --font-display: 'Doto', monospace;
+      --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --max: 1180px;
+      --gutter: clamp(20px, 4vw, 44px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Subtle tactile film grain */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    ::selection { background: var(--purple); color: #fff; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* ── Header / Nav ── */
+    .site-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background 0.25s ease;
+    }
+    .nav-inner {
+      max-width: var(--max);
+      margin-inline: auto;
+      padding: 12px var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-brand img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+    .nav-cap-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--purple);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(145, 115, 215, 0.35);
+      background: rgba(145, 115, 215, 0.1);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a, .nav-links button {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .nav-links a:hover, .nav-links button:hover {
+      color: var(--ink);
+      background: rgba(145, 115, 215, 0.14);
+    }
+    .nav-links .nav-pill {
+      color: #fff;
+      background: rgba(145, 115, 215, 0.2);
+      border: 1px solid rgba(145, 115, 215, 0.45);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+    }
+    .nav-links .nav-pill:hover {
+      background: var(--purple);
+      border-color: var(--purple);
+    }
+    @media (max-width: 780px) {
+      .nav-hide-sm { display: none !important; }
+      .nav-cap-tag { display: none; }
+    }
+
+    /* ── Section Markers ── */
+    .sec {
+      padding-block: clamp(56px, 7.5vw, 92px);
+      border-top: 1px solid var(--rule);
+      position: relative;
+    }
+    .sec-marker {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .sec-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--purple);
+      white-space: nowrap;
+    }
+    .sec-line {
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+    .sec-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .sec-sub {
+      font-size: clamp(1rem, 1.4vw, 1.16rem);
+      color: var(--ink-soft);
+      max-width: 60ch;
+      line-height: 1.65;
+    }
+
+    /* ── HERO with Photo Trail Effect ── */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 112px var(--gutter) 68px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 25%, rgba(145, 115, 215, 0.13), transparent 70%),
+        radial-gradient(ellipse 45% 45% at 15% 80%, rgba(227, 138, 53, 0.08), transparent 70%),
+        #000000;
+      user-select: none;
+    }
+    .trail-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .trail-card {
+      position: absolute;
+      width: clamp(132px, 14vw, 198px);
+      aspect-ratio: 4 / 5;
+      padding: 6px 6px 22px;
+      background: #f5f1e6;
+      border-radius: 4px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(0,0,0,0.2);
+      transform: translate(-50%, -50%) scale(0.35) rotate(var(--rot, 0deg));
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+    }
+    .trail-card.is-in {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1) rotate(var(--rot, 0deg));
+    }
+    .trail-card.is-out {
+      opacity: 0;
+      transform: translate(-50%, calc(-50% + 46px)) scale(0.86) rotate(calc(var(--rot, 0deg) * 1.4));
+      transition: transform 0.85s ease-in, opacity 0.65s ease-in;
+    }
+    .trail-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+    .trail-card .tc-cap {
+      position: absolute;
+      left: 8px; right: 8px; bottom: 5px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.04em;
+      color: #2b2723;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 10;
+      max-width: var(--max);
+      width: 100%;
+      margin-inline: auto;
+      pointer-events: none;
+    }
+    .hero-inner a, .hero-inner button { pointer-events: auto; }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .hero-meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+    }
+    .hero-meta-chip .dot-live {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+    .hero-face-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 14px 4px 4px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: rgba(12, 12, 14, 0.72);
+      backdrop-filter: blur(8px);
+    }
+    .hero-face-chip img {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 22%;
+      border: 1px solid rgba(145, 115, 215, 0.55);
+    }
+    .hero-face-chip span {
+      font-size: 0.82rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .hero-face-chip em {
+      color: var(--purple);
+      font-style: normal;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      margin-left: 4px;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2.8rem, 8.6vw, 7.2rem);
+      line-height: 0.94;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      text-shadow: 0 8px 36px rgba(0, 0, 0, 0.7);
+    }
+    .hero-blank {
+      display: block;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(2.8rem, 7.8vw, 6.6rem);
+      line-height: 1.02;
+      color: var(--purple);
+      margin-top: 6px;
+      padding-bottom: 6px;
+      border-bottom: 2px dashed rgba(145, 115, 215, 0.55);
+      width: fit-content;
+      max-width: 100%;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.85);
+    }
+    .hero-lead {
+      margin-top: 28px;
+      font-size: clamp(1.05rem, 1.8vw, 1.32rem);
+      line-height: 1.55;
+      color: #e4dfd5;
+      max-width: 56ch;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+    }
+    .hero-actions {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--purple);
+      color: #fff;
+      box-shadow: 0 8px 28px rgba(145, 115, 215, 0.35);
+    }
+    .btn-primary:hover { background: #a285e6; }
+    .btn-ghost {
+      background: rgba(12, 12, 15, 0.72);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+      backdrop-filter: blur(8px);
+    }
+    .btn-ghost:hover { border-color: var(--purple); color: #fff; }
+
+    .hero-bottom-bar {
+      position: relative;
+      z-index: 10;
+      max-width: var(--max);
+      width: 100%;
+      margin: 52px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .trail-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: rgba(0, 0, 0, 0.65);
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 0.15s ease;
+    }
+    .trail-toggle:hover { border-color: var(--purple); color: var(--ink); }
+    .trail-toggle .ind {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--purple);
+    }
+    .trail-toggle.is-off .ind { background: var(--ink-faint); }
+
+    /* ── 01 · RECORD-PLAYING SHELF ── */
+    .turntable-wrap {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: minmax(260px, 340px) 1fr;
+      gap: clamp(24px, 3.5vw, 44px);
+      background: linear-gradient(160deg, #121016 0%, #09090b 100%);
+      border: 1px solid var(--rule);
+      border-radius: 24px;
+      padding: clamp(20px, 2.8vw, 30px);
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .turntable-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 50%, var(--deck-glow, rgba(145,115,215,0.16)), transparent 55%);
+      pointer-events: none;
+      transition: background 0.4s ease;
+    }
+
+    /* Turntable Deck */
+    .deck-stage {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      max-width: 380px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .platter {
+      position: relative;
+      width: 92%;
+      height: 92%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, #1d1d22 0%, #0c0c0e 65%, #1a1a1f 100%);
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.85),
+        inset 0 0 0 2px rgba(255,255,255,0.06),
+        inset 0 0 0 10px #09090a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .vinyl-disc {
+      position: relative;
+      width: 93%;
+      height: 93%;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 1px,
+          transparent 1.5px,
+          transparent 4.5px
+        ),
+        conic-gradient(
+          from 0deg,
+          #0a0a0c 0deg,
+          #212128 38deg,
+          #0a0a0c 85deg,
+          #1d1d24 140deg,
+          #0a0a0c 210deg,
+          #222229 265deg,
+          #0a0a0c 320deg,
+          #0a0a0c 360deg
+        );
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spinVinyl 7s linear infinite;
+      animation-play-state: running;
+    }
+    .vinyl-disc.is-paused { animation-play-state: paused; }
+    .vinyl-disc.is-switching {
+      transform: scale(0.92);
+      opacity: 0.35;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-label {
+      width: 38%;
+      height: 38%;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      border: 4px solid var(--deck-accent, var(--purple));
+      box-shadow: 0 0 0 2px #050506;
+    }
+    .vinyl-label img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .vinyl-spindle {
+      position: absolute;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f4f1ea, #8a867e 70%, #2b2926);
+      z-index: 3;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.8);
+    }
+
+    /* Animated tonearm */
+    .tonearm {
+      position: absolute;
+      top: 4%;
+      right: 2%;
+      width: 112px;
+      height: 205px;
+      pointer-events: none;
+      transform-origin: 86px 26px;
+      transform: rotate(2deg);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 5;
+    }
+    .tonearm.is-lifted {
+      transform: rotate(-18deg);
+    }
+
+    /* Now playing info */
+    .now-playing {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .np-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .np-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--deck-accent, var(--purple));
+    }
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .eq-bars i {
+      display: block;
+      width: 2.5px;
+      background: var(--deck-accent, var(--purple));
+      border-radius: 2px;
+      animation: eqPulse 0.9s ease-in-out infinite alternate;
+    }
+    .eq-bars i:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bars i:nth-child(3) { animation-delay: 0.4s; }
+    .eq-bars.is-paused i { animation-play-state: paused; height: 3px !important; }
+    @keyframes eqPulse {
+      from { height: 3px; }
+      to { height: 12px; }
+    }
+    .np-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .np-ctrl-btn {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--rule);
+      background: rgba(255,255,255,0.03);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .np-ctrl-btn:hover { border-color: var(--deck-accent, var(--purple)); background: rgba(255,255,255,0.08); }
+
+    .np-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      line-height: 1.05;
+      color: #fff;
+      font-weight: 400;
+    }
+    .np-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .np-story {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      max-width: 58ch;
+    }
+    .np-thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .np-thumb {
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .np-thumb:hover { transform: translateY(-3px) scale(1.03); border-color: var(--deck-accent, var(--purple)); }
+    .np-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .np-thumb .step-tag {
+      position: absolute;
+      left: 5px; bottom: 5px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      background: rgba(0,0,0,0.78);
+      color: #fff;
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+    .np-footer {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .np-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--deck-accent, var(--purple));
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .np-link:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    .np-hint {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-faint);
+      letter-spacing: 0.06em;
+    }
+
+    /* THE SHELF */
+    .shelf-wrap {
+      margin-top: 26px;
+      position: relative;
+    }
+    .shelf-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .record-shelf {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(126px, 1fr));
+      gap: 16px;
+      padding: 26px 8px 10px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(145,115,215,0.4) transparent;
+      position: relative;
+    }
+    .shelf-ledge {
+      height: 14px;
+      border-radius: 3px 3px 8px 8px;
+      background: linear-gradient(180deg, #684928 0%, #3d2a16 45%, #20150a 100%);
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 224, 178, 0.24);
+      position: relative;
+      margin-top: 0;
+      z-index: 1;
+    }
+    .sleeve {
+      position: relative;
+      z-index: 2;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-self: start;
+      gap: 6px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      padding-bottom: 10px;
+      min-width: 0;
+    }
+    .sleeve:hover { transform: translateY(-14px); }
+    .sleeve.is-active { transform: translateY(-20px); }
+    .sleeve-box {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      flex-shrink: 0;
+    }
+    /* Peeking mini vinyl on hover / active */
+    .sleeve-vinyl {
+      position: absolute;
+      top: 5%;
+      right: 0;
+      width: 90%;
+      height: 90%;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(circle, rgba(255,255,255,0.06) 0 1px, transparent 1.5px 4px),
+        #0b0b0d;
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+    }
+    .sleeve:hover .sleeve-vinyl { transform: translateX(16%); }
+    .sleeve.is-active .sleeve-vinyl { transform: translateX(22%) rotate(45deg); }
+    .sleeve-art {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.7);
+      background: #141418;
+    }
+    .sleeve.is-active .sleeve-art {
+      border-color: var(--sl-color, var(--purple));
+      box-shadow: 0 18px 34px rgba(0,0,0,0.8), 0 0 0 2px var(--sl-color, var(--purple));
+    }
+    .sleeve-art img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .sleeve-num {
+      position: absolute;
+      top: 6px; left: 6px;
+      z-index: 3;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 500;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(0,0,0,0.72);
+      color: #fff;
+      backdrop-filter: blur(4px);
+    }
+    .sleeve-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+      padding-top: 12px;
+    }
+    .sleeve-sub {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 900px) {
+      .turntable-wrap { grid-template-columns: 1fr; }
+      .deck-stage { max-width: 300px; }
+    }
+
+    /* ── 02 · PRACTICE DECLARATION & BRAND SYSTEM ── */
+    .practice-grid {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .practice-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 20px;
+      padding: clamp(24px, 3vw, 36px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .practice-card.is-primary {
+      border-color: rgba(145, 115, 215, 0.45);
+      background: linear-gradient(155deg, rgba(145, 115, 215, 0.08), var(--surface));
+    }
+    .p-badge {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(145, 115, 215, 0.15);
+      color: var(--purple);
+      border: 1px solid rgba(145, 115, 215, 0.35);
+    }
+    .p-badge.secondary {
+      background: rgba(77, 166, 163, 0.14);
+      color: var(--teal);
+      border-color: rgba(77, 166, 163, 0.35);
+    }
+    .practice-card h3 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: #fff;
+    }
+    .practice-card p { color: var(--ink-soft); font-size: 0.96rem; line-height: 1.65; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      color: var(--ink-soft);
+      background: rgba(255,255,255,0.02);
+    }
+
+    /* Brand System Row */
+    .system-strip {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .sys-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sys-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .sys-val { font-size: 0.94rem; color: var(--ink); line-height: 1.45; }
+    .swatches { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .sw {
+      width: 24px; height: 24px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    @media (max-width: 860px) {
+      .practice-grid { grid-template-columns: 1fr; }
+      .system-strip { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .system-strip { grid-template-columns: 1fr; }
+    }
+
+    /* ── 03 · MANIFESTO (FROM THE BUTTERFLY / SOP) ── */
+    .manifesto-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.9rem, 4.4vw, 3.3rem);
+      line-height: 1.15;
+      color: var(--ink);
+      max-width: 24ch;
+      margin-bottom: 40px;
+    }
+    .manifesto-quote span { color: var(--purple); }
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .m-card {
+      padding: 28px;
+      border-radius: 18px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .m-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--purple);
+      letter-spacing: 0.1em;
+    }
+    .m-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 400;
+      color: #fff;
+    }
+    .m-card p { font-size: 0.96rem; color: var(--ink-soft); line-height: 1.7; }
+    @media (max-width: 780px) { .manifesto-grid { grid-template-columns: 1fr; } }
+
+    /* Expandable SOP excerpt */
+    .sop-details {
+      margin-top: 28px;
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.02);
+      overflow: hidden;
+    }
+    .sop-details summary {
+      padding: 18px 24px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .sop-details summary::-webkit-details-marker { display: none; }
+    .sop-details summary span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--purple);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .sop-body {
+      padding: 0 24px 28px;
+      border-top: 1px solid var(--rule);
+      padding-top: 22px;
+      max-width: 70ch;
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+      line-height: 1.8;
+    }
+    .sop-body p + p { margin-top: 14px; }
+
+    /* ── 04 · 150-WORD ANSWER ── */
+    .bio-box {
+      margin-top: 32px;
+      border-radius: 24px;
+      padding: clamp(28px, 4vw, 48px);
+      background:
+        radial-gradient(circle at 95% 5%, rgba(145,115,215,0.16), transparent 45%),
+        var(--surface);
+      border: 1px solid rgba(145,115,215,0.35);
+    }
+    .bio-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .bio-count {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(103, 232, 150, 0.35);
+      background: rgba(103, 232, 150, 0.08);
+    }
+    .bio-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 2.3vw, 1.72rem);
+      line-height: 1.5;
+      color: #f7f4ec;
+      max-width: 56ch;
+    }
+    .bio-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--purple);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .bio-copy-btn:hover { background: #a486e8; transform: translateY(-1px); }
+    .bio-copy-btn.is-copied { background: #3da66b; }
+
+    /* ── 05 · ANCHOR PROJECT: I WAS GOING TO STUDY PLANTS ── */
+    .plants-feature {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+      background: linear-gradient(155deg, rgba(90, 122, 82, 0.16), #0b0d0b);
+      border: 1px solid rgba(103, 232, 150, 0.24);
+      border-radius: 24px;
+      padding: clamp(24px, 4vw, 42px);
+    }
+    .plants-img {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      aspect-ratio: 4 / 3;
+    }
+    .plants-img img { width: 100%; height: 100%; object-fit: cover; }
+    .plants-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8cc480;
+      margin-bottom: 12px;
+    }
+    .plants-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      font-weight: 400;
+      line-height: 1.08;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .plants-copy { color: #c7cfc5; font-size: 0.98rem; line-height: 1.72; margin-bottom: 22px; }
+    .plants-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 820px) { .plants-feature { grid-template-columns: 1fr; } }
+
+    /* ── 06 · FULL VISUAL ARCHIVE (30 PIECES) ── */
+    .filter-bar {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      color: var(--ink-soft);
+      background: rgba(255,255,255,0.02);
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover { border-color: var(--purple); color: #fff; }
+    .filter-btn.is-active {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #fff;
+    }
+
+    .masonry {
+      margin-top: 28px;
+      columns: 4 240px;
+      column-gap: 16px;
+    }
+    .art-item {
+      break-inside: avoid;
+      margin-bottom: 16px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .art-item:hover { transform: translateY(-4px); border-color: var(--purple); }
+    .art-item img { width: 100%; height: auto; display: block; }
+    .art-cap {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .art-cap strong { font-size: 0.84rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
+    .art-cap span {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .art-item.is-hidden { display: none; }
+
+    /* ── FOOTER / NEXT ── */
+    .next-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .next-card {
+      padding: 22px;
+      border-radius: 16px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .next-card:hover { border-color: var(--purple); transform: translateY(-3px); }
+    .next-card span {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--purple);
+    }
+    .next-card strong { font-size: 1.05rem; color: #fff; }
+    .next-card p { font-size: 0.86rem; color: var(--ink-soft); }
+    @media (max-width: 780px) { .next-grid { grid-template-columns: 1fr; } }
+
+    .site-footer {
+      border-top: 1px solid var(--rule);
+      padding-block: 32px 48px;
+      margin-top: 40px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-faint);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a, .footer-links button {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+    .footer-links a:hover, .footer-links button:hover { color: var(--purple); }
+
+    /* ── Lightbox ── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+    .lightbox.is-open { display: flex; }
+    .lb-inner {
+      max-width: min(92vw, 960px);
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .lb-inner img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 10px;
+      object-fit: contain;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.85);
+    }
+    .lb-caption {
+      text-align: center;
+      color: var(--ink);
+    }
+    .lb-caption strong { display: block; font-size: 1rem; }
+    .lb-caption span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--purple);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .lb-btn {
+      position: fixed;
+      background: rgba(20, 20, 24, 0.85);
+      border: 1px solid var(--rule-strong);
+      color: #fff;
+      border-radius: 50%;
+      width: 44px; height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .lb-btn:hover { background: var(--purple); border-color: var(--purple); }
+    .lb-close { top: 20px; right: 20px; }
+    .lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: #141219;
+      border: 1px solid var(--purple);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 10px 20px;
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.75);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1200;
+    }
+    .toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vinyl-disc, .eq-bars i { animation: none !important; }
+      .trail-card { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <img src="assets/logo-saumya-cropped.png" alt="Saumya">
+        <span class="nav-cap-tag">DD473 Capstone</span>
+      </a>
+      <nav class="nav-links" aria-label="Capstone navigation">
+        <a href="#records" class="nav-hide-sm">Records</a>
+        <a href="#practice" class="nav-hide-sm">Practice</a>
+        <a href="#manifesto" class="nav-hide-sm">Manifesto</a>
+        <a href="#plants" class="nav-hide-sm">Plants</a>
+        <a href="#archive" class="nav-hide-sm">Archive</a>
+        <a href="index.html" class="nav-pill">Portfolio ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ───────── HERO WITH PHOTO TRAIL ───────── -->
+  <section class="hero" id="hero">
+    <div class="trail-layer" id="trailLayer" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="hero-top-row">
+        <div class="hero-meta-chip">
+          <span class="dot-live"></span>
+          <span>DD473 · Current Trends &amp; Social Media</span>
+        </div>
+        <div class="hero-face-chip">
+          <img src="assets/about-samu.jpg" alt="Saumya Dimri">
+          <span>Saumya Dimri <em>@samudoescode</em></span>
+        </div>
+      </div>
+
+      <h1 class="hero-kicker">
+        KNOWN FOR
+        <span class="hero-blank">making feelings tangible.</span>
+      </h1>
+
+      <p class="hero-lead">
+        I research how places, habits, and memories stay in the body — then turn them into whimsical clay things, hand-painted tapestries, pocket travel watercolors, and playful digital worlds.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#records" class="btn btn-primary">Spin the shelf ↓</a>
+        <a href="#bio150" class="btn btn-ghost">150-word answer</a>
+        <a href="dataviz.html" class="btn btn-ghost">Study Plants research ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-bottom-bar">
+      <span>Move cursor across the hero (or tap) to leave a photo trail ✦</span>
+      <button class="trail-toggle" id="trailToggle" type="button" aria-pressed="true">
+        <span class="ind"></span>
+        <span id="trailToggleLabel">Photo trail: on</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ───────── 01 · RECORD-PLAYING SHELF ───────── -->
+  <section class="sec" id="records">
+    <div class="container">
+      <div class="sec-marker">
+        <span class="sec-eyebrow">01 · The Proof, On Vinyl</span>
+        <span class="sec-line"></span>
+      </div>
+      <h2 class="sec-title">Pick a record off the shelf.</h2>
+      <p class="sec-sub">
+        Seven chapters of what I actually made, researched, and collected this semester. Hover a sleeve to peek the vinyl — click to drop the needle.
+      </p>
+
+      <!-- Turntable Deck -->
+      <div class="turntable-wrap" id="turntableDeck">
+        <div class="deck-stage">
+          <div class="platter">
+            <div class="vinyl-disc" id="vinylDisc">
+              <div class="vinyl-label">
+                <img id="vinylLabelImg" src="assets/known-for/tapestry-final.jpg" alt="Active record label">
+              </div>
+              <span class="vinyl-spindle"></span>
+            </div>
+          </div>
+
+          <!-- Tonearm SVG -->
+          <svg class="tonearm" id="tonearm" viewBox="0 0 120 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="86" cy="26" r="20" fill="#1b1b20" stroke="#5b5752" stroke-width="2"/>
+            <circle cx="86" cy="26" r="9" fill="#d8d4ca"/>
+            <path d="M86 26 L74 132 L50 182" stroke="#d8d4ca" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="34" y="176" width="22" height="30" rx="4" transform="rotate(24 45 191)" fill="#2a282c" stroke="#9173D7" stroke-width="1.5"/>
+            <circle cx="42" cy="202" r="2.2" fill="#E38A35"/>
+          </svg>
+        </div>
+
+        <div class="now-playing">
+          <div class="np-top">
+            <span class="np-badge">
+              <span class="eq-bars" id="eqBars"><i></i><i></i><i></i></span>
+              <span id="npSide">TRACK 01 · SIDE A · TAPESTRY</span>
+            </span>
+            <div class="np-controls">
+              <button class="np-ctrl-btn" id="npPrev" type="button" aria-label="Previous record" title="Previous">←</button>
+              <button class="np-ctrl-btn" id="npPlayToggle" type="button" aria-label="Pause or play vinyl" title="Pause / Play">❚❚</button>
+              <button class="np-ctrl-btn" id="npNext" type="button" aria-label="Next record" title="Next">→</button>
+            </div>
+          </div>
+
+          <h3 class="np-title" id="npTitle">The Tiger Tapestry</h3>
+          <div class="np-meta" id="npMeta">Primary Practice · Fabric Paint &amp; Canvas · Weeks in the Making</div>
+          <p class="np-story" id="npStory"></p>
+
+          <div class="np-thumbs" id="npThumbs"></div>
+
+          <div class="np-footer">
+            <a href="#archive" class="np-link" id="npLink">See pieces in archive →</a>
+            <span class="np-hint">Click any thumbnail to zoom</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Record Shelf -->
+      <div class="shelf-wrap">
+        <div class="shelf-label">
+          <span>Shelf · 07 Records</span>
+          <span>Click a sleeve to spin it</span>
+        </div>
+        <div class="record-shelf" id="recordShelf" role="tablist" aria-label="Record shelf"></div>
+        <div class="shelf-ledge" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 02 · DECLARED PRACTICE & BRAND SYSTEM ───────── -->
+  <section class="sec" id="practice">
+    <div class="container">
+      <div class="sec-marker">
+        <span class="sec-eyebrow">02 · Declared Practice &amp; Identity</span>
+        <span class="sec-line"></span>
+      </div>
+      <h2 class="sec-title">Not just "designer."</h2>
+      <p class="sec-sub">
+        The brief asked me to niche down: one primary practice, one secondary practice, and a clear visual system under my own name.
+      </p>
+
+      <div class="practice-grid">
+        <article class="practice-card is-primary">
+          <span class="p-badge">Primary Practice</span>
+          <h3>Tactile Storytelling &amp; Visual Making</h3>
+          <p>
+            Turning small emotional observations and places I travel through into physical, whimsical things — slow work with real texture, repeat, and fingerprint marks.
+          </p>
+          <div class="tag-row">
+            <span class="chip">Tapestry &amp; paint</span>
+            <span class="chip">Whimsical clay</span>
+            <span class="chip">Travel watercolors</span>
+            <span class="chip">Portraits &amp; ink</span>
+            <span class="chip">Pattern &amp; texture</span>
+            <span class="chip">Printed zines</span>
+          </div>
+        </article>
+
+        <article class="practice-card">
+          <span class="p-badge secondary">Secondary Practice</span>
+          <h3>Research-Led Interaction Design &amp; HCI</h3>
+          <p>
+            Treating friction, habit, and emotional memory as design problems instead of personal failings — grounded in field observation, qualitative research, and playful digital systems.
+          </p>
+          <div class="tag-row">
+            <span class="chip">Somatic &amp; UX research</span>
+            <span class="chip">Interactive scrollytelling</span>
+            <span class="chip">Digital worlds</span>
+            <span class="chip">Flows &amp; prototypes</span>
+            <span class="chip">HTML / CSS / JS</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="system-strip">
+        <div class="sys-card">
+          <span class="sys-label">Handle &amp; Presence</span>
+          <span class="sys-val"><strong>@samudoescode</strong><br>samudoescode.github.io</span>
+        </div>
+        <div class="sys-card">
+          <span class="sys-label">Voice</span>
+          <span class="sys-val">Warm, curious, introspective, slightly playful — never sterile or corporate.</span>
+        </div>
+        <div class="sys-card">
+          <span class="sys-label">Typography</span>
+          <span class="sys-val"><strong>Doto</strong> (pixel nostalgia) · <strong>DM Sans</strong> (clarity) · <em>Instrument Serif</em> (memory)</span>
+        </div>
+        <div class="sys-card">
+          <span class="sys-label">Dual Palette</span>
+          <div class="swatches">
+            <span class="sw" style="background:#000000" title="#000000 Editorial black"></span>
+            <span class="sw" style="background:#9173D7" title="#9173D7 Portfolio purple"></span>
+            <span class="sw" style="background:#FCF8D1" title="#FCF8D1 Desktop cream"></span>
+            <span class="sw" style="background:#4D371A" title="#4D371A Icon brown"></span>
+            <span class="sw" style="background:#E38A35" title="#E38A35 Tapestry orange"></span>
+            <span class="sw" style="background:#4DA6A3" title="#4DA6A3 Tapestry teal"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 03 · MANIFESTO (FROM SOP) ───────── -->
+  <section class="sec" id="manifesto">
+    <div class="container">
+      <div class="sec-marker">
+        <span class="sec-eyebrow">03 · Manifesto</span>
+        <span class="sec-line"></span>
+      </div>
+
+      <blockquote class="manifesto-quote">
+        “Observe before acting — which is precisely what my four-year-old self <span>failed to do with the butterfly.</span>”
+      </blockquote>
+
+      <div class="manifesto-grid">
+        <article class="m-card">
+          <span class="m-num">01 · ATTENTION</span>
+          <h3>Start with evidence, not impatience.</h3>
+          <p>
+            At four, I grabbed a butterfly because I wanted to feel its powdery wings. Now, whether I am researching somatic memory or painting stripes on cloth, my rule is the reverse: watch first, listen longer, and design with gentleness.
+          </p>
+        </article>
+        <article class="m-card">
+          <span class="m-num">02 · CURIOSITY</span>
+          <h3>Never hand people answers to unasked questions.</h3>
+          <p>
+            Doing that erases wonder and authenticity. I make work that leaves room for discovery — pocket sketchbooks, interactive desktop worlds, whimsical clay charms that don't justify themselves with productivity metrics.
+          </p>
+        </article>
+        <article class="m-card">
+          <span class="m-num">03 · EMPATHY</span>
+          <h3>Seen, not merely perceived.</h3>
+          <p>
+            Systems built for an imagined average user turn everyday friction into shame. HCI is where I treat those moments as design problems instead of personal failings — bridging human behaviour and real, varied lives.
+          </p>
+        </article>
+        <article class="m-card">
+          <span class="m-num">04 · JOY</span>
+          <h3>Life is a gift, meant for a lighter touch.</h3>
+          <p>
+            Every project — from a mom's recipe archive to a campus meadow desktop or a tiger tapestry taped to my wall — tries to make the world feel a little warmer, weirder, and easier to inhabit.
+          </p>
+        </article>
+      </div>
+
+      <details class="sop-details">
+        <summary>
+          Read the original turning-point excerpt from my HCI Statement of Purpose
+          <span>Expand ↓</span>
+        </summary>
+        <div class="sop-body">
+          <p>
+            As a child, I believed I was extraordinary — that I could fly, and that the trees and insects wanted to be my friends. At four, I spent a morning coaxing a butterfly onto my finger until, losing patience, I grabbed it by the wings. They felt velvety and powdery beneath my fingers, and a little of their colour rubbed off on my skin. Ideally that day should have taught me empathy; instead, I learned guilt and fear.
+          </p>
+          <p>
+            Years later, chasing grades and external ideas of worth, I became the butterfly desperate to escape a threat — and the hand holding its wings. When I finally stepped back to study my own scattered life, I saw my first understanding of systems: how patterns in human behaviour get compensated for, where frictions repeat, and how we never design for a singular dataset.
+          </p>
+          <p>
+            Most systems around us — from grading structures to phone interfaces — shape behaviour quietly. When those choices lack grounded understanding of people, the cost is paid in confusion, self-doubt, and the belief that the fault lies with the person rather than the system. Human-computer interaction asks designers to observe before acting, and to build in response to evidence about how people think, feel, and behave. I still believe life holds many more miracles, for anyone with the courage to look for them.
+          </p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ───────── 04 · THE 150-WORD ANSWER ───────── -->
+  <section class="sec" id="bio150">
+    <div class="container">
+      <div class="sec-marker">
+        <span class="sec-eyebrow">04 · So What Do You Do?</span>
+        <span class="sec-line"></span>
+      </div>
+      <h2 class="sec-title">The 150-word answer.</h2>
+      <p class="sec-sub">
+        Ready to copy and send to anyone in January — faculty, studios, labs, or curious strangers.
+      </p>
+
+      <div class="bio-box">
+        <div class="bio-header">
+          <span class="bio-count" id="bioWordCount">147 words</span>
+          <button class="bio-copy-btn" id="copyBioBtn" type="button">Copy answer to clipboard</button>
+        </div>
+        <p class="bio-text" id="bioText">I am Saumya Dimri, an Interaction Design student at DTU who researches how places, habits, and memories stay in the body, then turns those findings into objects you can hold and interfaces you can wander through. My practice sits between behavioural UX research and slow, tactile making. On one side, I build human-centered digital systems — including my dual-mode portfolio, BookNest, Mom’s Recipe, and my extended somatic-memory study, I Was Going to Study Plants — grounded in careful observation before action. On the other, I travel, paint watercolors in pocket sketchbooks, sculpt whimsical clay trinkets, and spend weeks hand-painting fabric tapestries. Across both worlds, my goal is simple: resist sterile defaults, close the gap between imagined average users and real, vulnerable people, and make work that feels lighter, warmer, and noticeably more curious. I am now applying for graduate study in Human-Computer Interaction.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 05 · ANCHOR PROJECT: STUDY PLANTS ───────── -->
+  <section class="sec" id="plants">
+    <div class="container">
+      <div class="sec-marker">
+        <span class="sec-eyebrow">05 · Anchor Research</span>
+        <span class="sec-line"></span>
+      </div>
+
+      <div class="plants-feature">
+        <div class="plants-img">
+          <img src="assets/I was going to study plants/plant.jpeg" alt="I Was Going to Study Plants research cover">
+        </div>
+        <div>
+          <p class="plants-eyebrow">Completed · Extended Research · Somatic Memory</p>
+          <h2 class="plants-title">I Was Going to Study Plants</h2>
+          <p class="plants-copy">
+            The project that anchors my practice — originally started for this same faculty, and pushed further this semester with additional research and synthesis. It tracks conditioned emotional responses across place, sound, geography, and lived memory, blending deeply personal observation with interactive scrollytelling and visual documentation.
+          </p>
+          <div class="plants-actions">
+            <a href="dataviz.html" class="btn btn-primary">Explore the interactive piece →</a>
+            <a href="https://drive.google.com/file/d/1ynbjLM1aDTRViFmeOHN2HtybLw0SwsF_/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-ghost">Read research paper ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 06 · FULL VISUAL ARCHIVE ───────── -->
+  <section class="sec" id="archive">
+    <div class="container">
+      <div class="sec-marker">
+        <span class="sec-eyebrow">06 · Body of Work (30 Pieces)</span>
+        <span class="sec-line"></span>
+      </div>
+      <h2 class="sec-title">Made this semester.</h2>
+      <p class="sec-sub">
+        Every piece from the studio table, the sketchbook, the road, and the screen — filter by medium or click any image to inspect closely.
+      </p>
+
+      <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter artworks">
+        <button class="filter-btn is-active" data-filter="all" type="button">All (30)</button>
+        <button class="filter-btn" data-filter="tapestry" type="button">Tapestry (4)</button>
+        <button class="filter-btn" data-filter="clay" type="button">Clay (2)</button>
+        <button class="filter-btn" data-filter="travel" type="button">Travel &amp; Watercolor (6)</button>
+        <button class="filter-btn" data-filter="digital" type="button">Digital (11)</button>
+        <button class="filter-btn" data-filter="sketch" type="button">Sketch &amp; Paint (7)</button>
+      </div>
+
+      <div class="masonry" id="artGallery"></div>
+    </div>
+  </section>
+
+  <!-- ───────── 07 · CONNECT & WHAT'S NEXT ───────── -->
+  <section class="sec">
+    <div class="container">
+      <div class="sec-marker">
+        <span class="sec-eyebrow">07 · The Rest of the World</span>
+        <span class="sec-line"></span>
+      </div>
+      <h2 class="sec-title">Keep wandering.</h2>
+      <p class="sec-sub">
+        Next up in January: HCI Masters applications, continuing to make physical objects in public, and turning the butterfly SOP into the video essay we spoke about.
+      </p>
+
+      <div class="next-grid">
+        <a href="index.html" class="next-card">
+          <span>Scroll Mode</span>
+          <strong>Full Portfolio →</strong>
+          <p>Case studies including BookNest, Ping Browser, IRCTC, Financial Data Platform, and Mom's Recipe.</p>
+        </a>
+        <a href="index.html?view=desktop" class="next-card">
+          <span>Easter Egg · Playful OS</span>
+          <strong>Desktop Mode ✦</strong>
+          <p>My hand-drawn nostalgic desktop world with custom cursors, meadow bus, music, and sound effects.</p>
+        </a>
+        <a href="momscookbook.html" class="next-card">
+          <span>Editorial + Flip Zine</span>
+          <strong>Mom's Recipe →</strong>
+          <p>A living memory archive of maternal culinary warmth — printed keepsake zine and digital platform.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Saumya Dimri · DD473 Capstone: KNOWN FOR ______</span>
+      <div class="footer-links">
+        <button type="button" id="footerCopyEmail">saumyadimri28@gmail.com (copy)</button>
+        <a href="https://www.linkedin.com/in/saumyadimri/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://drive.google.com/file/d/17c98mvWmZVNqtjBSgb9D-Epj7hKCwrb2/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a>
+        <a href="index.html">Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer">
+    <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close">✕</button>
+    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous image">‹</button>
+    <div class="lb-inner">
+      <img id="lbImg" src="" alt="">
+      <div class="lb-caption">
+        <strong id="lbTitle"></strong>
+        <span id="lbMeta"></span>
+      </div>
+    </div>
+    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next image">›</button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    const BASE = 'assets/known-for/';
+
+    // Complete catalog of all 30 artworks
+    const ARTWORKS = [
+      // Tapestry (4)
+      { src: BASE + 'tapestry-final.jpg', title: 'Tiger Tapestry (Final)', cat: 'tapestry', label: 'Tapestry · Finished Piece' },
+      { src: BASE + 'tapestry-wip-3.jpg', title: 'Layering Stripes & Cobalt', cat: 'tapestry', label: 'Tapestry · Stage 03' },
+      { src: BASE + 'tapestry-wip-2.jpg', title: 'Palette Table Progress', cat: 'tapestry', label: 'Tapestry · Stage 02' },
+      { src: BASE + 'tapestry-wip-1.jpg', title: 'Canvas Outline & First Washes', cat: 'tapestry', label: 'Tapestry · Stage 01' },
+
+      // Clay (2)
+      { src: BASE + 'clay-rainbow-charm.jpg', title: 'Glossy Rainbow Clay Charm', cat: 'clay', label: 'Whimsical Clay · Hand-Painted' },
+      { src: BASE + 'clay-trinkets.jpg', title: 'Trinket Table — Stars, Fish & Charms', cat: 'clay', label: 'Whimsical Clay · Collection' },
+
+      // Travel & Watercolor (6)
+      { src: BASE + 'watercolor-mountains.jpg', title: 'Alpine Stream & Snow Peaks', cat: 'travel', label: 'Travel Watercolor · Sketchbook' },
+      { src: BASE + 'watercolor-monkeys-sea.jpg', title: 'Monkeys Overlooking the Coast', cat: 'travel', label: 'Travel Watercolor · Sketchbook' },
+      { src: BASE + 'watercolor-spread.jpg', title: 'Road Studies — Double Spread', cat: 'travel', label: 'Travel Watercolor · Spread' },
+      { src: BASE + 'watercolor-city-road.jpg', title: 'Hill Road & Sunset Skyline', cat: 'travel', label: 'Travel Watercolor · Sketchbook' },
+      { src: BASE + 'watercolor-highway-bus.jpg', title: 'Tree-Lined Highway Study', cat: 'travel', label: 'Travel Watercolor · Sketchbook' },
+      { src: BASE + 'watercolor-desk-flatlay.jpg', title: 'Travel Pages & Journal Desk', cat: 'travel', label: 'Travel · Flatlay' },
+
+      // Digital (11)
+      { src: BASE + 'digital-meadow-bus.jpg', title: 'Yellow Camper Meadow', cat: 'digital', label: 'Digital · Signature World' },
+      { src: BASE + 'digital-garden-cottage.jpg', title: 'Garden Cottage & Pond', cat: 'digital', label: 'Digital Illustration' },
+      { src: BASE + 'digital-morning-chai.jpg', title: 'Morning Chai by the Window', cat: 'digital', label: 'Digital Illustration' },
+      { src: BASE + 'digital-camper-lake.jpg', title: 'Van by the Quiet Lake', cat: 'digital', label: 'Digital Illustration' },
+      { src: BASE + 'digital-birds-powerline.jpg', title: 'Birds on Wires at Sunrise', cat: 'digital', label: 'Digital Illustration' },
+      { src: BASE + 'digital-valley-ipad.jpg', title: 'Golden Valley (Procreate WIP)', cat: 'digital', label: 'Digital · Process' },
+      { src: BASE + 'digital-forest-canopy.jpg', title: 'Looking Up Through the Canopy', cat: 'digital', label: 'Digital Illustration' },
+      { src: BASE + 'digital-purple-room.jpg', title: 'Quiet Purple Room & Candle', cat: 'digital', label: 'Digital Illustration' },
+      { src: BASE + 'digital-campus-clouds.jpg', title: 'Winding Path & Big Clouds', cat: 'digital', label: 'Digital Illustration' },
+      { src: BASE + 'digital-moon-tree.jpg', title: 'Night Tree & Full Moon', cat: 'digital', label: 'Digital Illustration' },
+      { src: BASE + 'digital-beach-portrait.jpg', title: 'Coastal Summer Study', cat: 'digital', label: 'Digital Illustration' },
+
+      // Sketch & Paint (7)
+      { src: BASE + 'sketch-prism-rainbow.jpg', title: 'Portrait in Prism Light', cat: 'sketch', label: 'Sketch · Found Light' },
+      { src: BASE + 'sketch-charcoal-portrait.jpg', title: 'Charcoal Portrait Study', cat: 'sketch', label: 'Charcoal & Graphite' },
+      { src: BASE + 'sketch-portraits-trio.jpg', title: 'Character Portrait Trio', cat: 'sketch', label: 'Pencil Studies' },
+      { src: BASE + 'sketch-two-figures.jpg', title: 'Two-Figure Graphite Study', cat: 'sketch', label: 'Pencil Study' },
+      { src: BASE + 'sketch-phonecase.jpg', title: 'Hand-Illustrated Phone Case', cat: 'sketch', label: 'Custom Object · Ink' },
+      { src: BASE + 'paint-diet-coke.jpg', title: 'Glass Diet Coke Study', cat: 'sketch', label: 'Paint Study' },
+      { src: BASE + 'paint-orange.jpg', title: 'Orange Still Life', cat: 'sketch', label: 'Paint Study' }
+    ];
+
+    // Record shelf entries
+    const RECORDS = [
+      {
+        id: 'tapestry',
+        num: '01',
+        side: 'TRACK 01 · SIDE A · TAPESTRY',
+        title: 'The Tiger Tapestry',
+        sub: 'Fabric Paint',
+        cover: BASE + 'tapestry-final.jpg',
+        meta: 'Primary Practice · Hand-Painted Canvas · Weeks in the Making',
+        color: '#E38A35',
+        glow: 'rgba(227, 138, 53, 0.22)',
+        story: 'Taped to my wall for weeks, painted layer by layer with orange, cobalt blue stripes, teal, and deep purple. Slow material work taught me the exact opposite of rushing for an algorithm — staying with one surface until the patterns and textures come alive.',
+        thumbs: [
+          { src: BASE + 'tapestry-wip-1.jpg', tag: '01 · Sketch', title: 'Canvas Outline & First Washes' },
+          { src: BASE + 'tapestry-wip-2.jpg', tag: '02 · Palette', title: 'Palette Table Progress' },
+          { src: BASE + 'tapestry-wip-3.jpg', tag: '03 · Stripes', title: 'Layering Stripes & Cobalt' },
+          { src: BASE + 'tapestry-final.jpg', tag: '04 · Final', title: 'Tiger Tapestry (Final)' }
+        ],
+        linkText: 'Filter tapestry process →',
+        filterJump: 'tapestry'
+      },
+      {
+        id: 'plants',
+        num: '02',
+        side: 'TRACK 02 · SIDE A · RESEARCH',
+        title: 'I Was Going to Study Plants',
+        sub: 'Somatic Study',
+        cover: 'assets/I was going to study plants/plant.jpeg',
+        meta: 'Secondary Practice · Extended Research · Same Faculty',
+        color: '#67E896',
+        glow: 'rgba(103, 232, 150, 0.18)',
+        story: 'My anchor research project on somatic memory and emotional geography — tracking conditioned emotional responses across place, sound, and lived experience. I kept pushing the research further this semester and wrapped up the extended paper alongside the interactive scrollytelling piece.',
+        thumbs: [
+          { src: 'assets/I was going to study plants/plant.jpeg', tag: 'Cover', title: 'I Was Going to Study Plants' },
+          { src: BASE + 'digital-forest-canopy.jpg', tag: 'Study', title: 'Looking Up Through the Canopy' },
+          { src: BASE + 'watercolor-mountains.jpg', tag: 'Field', title: 'Alpine Stream & Snow Peaks' },
+          { src: BASE + 'sketch-prism-rainbow.jpg', tag: 'Light', title: 'Portrait in Prism Light' }
+        ],
+        linkText: 'Open interactive Study Plants ↗',
+        href: 'dataviz.html'
+      },
+      {
+        id: 'clay',
+        num: '03',
+        side: 'TRACK 03 · SIDE A · CLAY',
+        title: 'Whimsical Clay',
+        sub: 'Small Objects',
+        cover: BASE + 'clay-rainbow-charm.jpg',
+        meta: 'Primary Practice · Air-Dry Clay, Paint & Gloss',
+        color: '#F770FC',
+        glow: 'rgba(247, 112, 252, 0.18)',
+        story: 'Tiny stars, flowers, fish, beads, hearts, and a glossy hand-painted rainbow charm. Zero productivity justification — just tactile joy, bright color, and keeping my hands busy making playful objects that remind you life can have a lighter touch.',
+        thumbs: [
+          { src: BASE + 'clay-rainbow-charm.jpg', tag: 'Charm', title: 'Glossy Rainbow Clay Charm' },
+          { src: BASE + 'clay-trinkets.jpg', tag: 'Table', title: 'Trinket Table — Stars, Fish & Charms' }
+        ],
+        linkText: 'Filter clay works →',
+        filterJump: 'clay'
+      },
+      {
+        id: 'travel',
+        num: '04',
+        side: 'TRACK 04 · SIDE B · TRAVEL',
+        title: 'Travel & Sketchbooks',
+        sub: 'Watercolor',
+        cover: BASE + 'watercolor-mountains.jpg',
+        meta: 'Primary Practice · Pocket Watercolor · Fieldwork',
+        color: '#4DA6A3',
+        glow: 'rgba(77, 166, 163, 0.22)',
+        story: 'Travel is where I gather raw material. Painting mountain streams, coastal monkeys, sunset city curves, and tree-lined highways on location forces me to sit still and observe before interpreting — just like good UX fieldwork.',
+        thumbs: [
+          { src: BASE + 'watercolor-mountains.jpg', tag: 'Peaks', title: 'Alpine Stream & Snow Peaks' },
+          { src: BASE + 'watercolor-monkeys-sea.jpg', tag: 'Coast', title: 'Monkeys Overlooking the Coast' },
+          { src: BASE + 'watercolor-spread.jpg', tag: 'Spread', title: 'Road Studies — Double Spread' },
+          { src: BASE + 'watercolor-desk-flatlay.jpg', tag: 'Journal', title: 'Travel Pages & Journal Desk' }
+        ],
+        linkText: 'Filter travel paintings →',
+        filterJump: 'travel'
+      },
+      {
+        id: 'digital',
+        num: '05',
+        side: 'TRACK 05 · SIDE B · DIGITAL',
+        title: 'Digital Dreamscapes',
+        sub: 'Procreate Art',
+        cover: BASE + 'digital-garden-cottage.jpg',
+        meta: 'Primary × Secondary · Illustration & Atmosphere',
+        color: '#4AA7DD',
+        glow: 'rgba(74, 167, 221, 0.2)',
+        story: 'Soft skies, morning chai on pastel books, quiet camper vans by lakes, and rolling green meadows that literally became the wallpaper of my desktop portfolio. Digital art where nostalgia meets warm light.',
+        thumbs: [
+          { src: BASE + 'digital-meadow-bus.jpg', tag: 'Meadow', title: 'Yellow Camper Meadow' },
+          { src: BASE + 'digital-garden-cottage.jpg', tag: 'Cottage', title: 'Garden Cottage & Pond' },
+          { src: BASE + 'digital-morning-chai.jpg', tag: 'Chai', title: 'Morning Chai by the Window' },
+          { src: BASE + 'digital-camper-lake.jpg', tag: 'Lake', title: 'Van by the Quiet Lake' }
+        ],
+        linkText: 'Filter digital art →',
+        filterJump: 'digital'
+      },
+      {
+        id: 'sketch',
+        num: '06',
+        side: 'TRACK 06 · SIDE B · ANALOG',
+        title: 'Pencil, Paint & Light',
+        sub: 'Portraits',
+        cover: BASE + 'sketch-prism-rainbow.jpg',
+        meta: 'Primary Practice · Graphite, Charcoal, Ink & Paint',
+        color: '#C47B92',
+        glow: 'rgba(196, 123, 146, 0.22)',
+        story: 'Expressive faces, charcoal shadows, custom hand-drawn phone cases, glass bottles, and sunlit oranges — the messy everyday studies where I practice looking closely at light, proportion, and feeling.',
+        thumbs: [
+          { src: BASE + 'sketch-prism-rainbow.jpg', tag: 'Prism', title: 'Portrait in Prism Light' },
+          { src: BASE + 'sketch-charcoal-portrait.jpg', tag: 'Charcoal', title: 'Charcoal Portrait Study' },
+          { src: BASE + 'sketch-phonecase.jpg', tag: 'Case', title: 'Hand-Illustrated Phone Case' },
+          { src: BASE + 'paint-orange.jpg', tag: 'Orange', title: 'Orange Still Life' }
+        ],
+        linkText: 'Filter sketches & paint →',
+        filterJump: 'sketch'
+      },
+      {
+        id: 'portfolio',
+        num: '07',
+        side: 'TRACK 07 · BONUS TRACK · WEB',
+        title: 'The Dual-Mode Portfolio',
+        sub: 'HCI & Code',
+        cover: BASE + 'digital-meadow-bus.jpg',
+        meta: 'Secondary Practice · Live Brand System · HTML/CSS/JS',
+        color: '#9173D7',
+        glow: 'rgba(145, 115, 215, 0.24)',
+        story: 'Built as two halves of the same brain: a crisp black-and-purple editorial scroll site for clarity, and a nostalgic hand-drawn desktop meadow with custom cursors, brown line-art icons, and tactile click sounds for wonder.',
+        thumbs: [
+          { src: BASE + 'digital-meadow-bus.jpg', tag: 'Desktop', title: 'Yellow Camper Meadow' },
+          { src: 'assets/booknest/hero.png', tag: 'BookNest', title: 'BookNest Case Study' },
+          { src: 'assets/about-samu.jpg', tag: 'About', title: 'Saumya Dimri' }
+        ],
+        linkText: 'Launch Desktop Mode ✦',
+        href: 'index.html?view=desktop'
+      }
+    ];
+
+    // Sound feedback (reuses existing click.wav gently)
+    const clickAudio = new Audio('assets/audio/click.wav');
+    clickAudio.preload = 'auto';
+    function tickSound() {
+      try {
+        const s = clickAudio.cloneNode();
+        s.volume = 0.28;
+        s.play().catch(() => {});
+      } catch (e) {}
+    }
+
+    // Toast helper
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('is-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('is-show'), 2400);
+    }
+
+    function copyText(text, successMsg) {
+      const done = () => showToast(successMsg);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+    function fallbackCopy(text, cb) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        cb();
+      } catch (e) {}
+    }
+
+    // ── 1. PHOTO TRAIL EFFECT (Hero) ──
+    const trailLayer = document.getElementById('trailLayer');
+    const hero = document.getElementById('hero');
+    const trailToggle = document.getElementById('trailToggle');
+    const trailToggleLabel = document.getElementById('trailToggleLabel');
+    const TRAIL_POOL = [
+      BASE + 'tapestry-final.jpg',
+      BASE + 'clay-rainbow-charm.jpg',
+      BASE + 'sketch-prism-rainbow.jpg',
+      BASE + 'digital-garden-cottage.jpg',
+      BASE + 'watercolor-mountains.jpg',
+      BASE + 'digital-morning-chai.jpg',
+      BASE + 'watercolor-monkeys-sea.jpg',
+      BASE + 'digital-birds-powerline.jpg',
+      BASE + 'clay-trinkets.jpg',
+      BASE + 'digital-camper-lake.jpg',
+      BASE + 'paint-orange.jpg',
+      BASE + 'digital-purple-room.jpg',
+      BASE + 'sketch-phonecase.jpg',
+      BASE + 'digital-forest-canopy.jpg',
+      BASE + 'digital-meadow-bus.jpg',
+      BASE + 'paint-diet-coke.jpg'
+    ];
+    const TRAIL_CAPS = [
+      'tiger tapestry', 'rainbow clay', 'prism portrait', 'garden cottage',
+      'alpine stream', 'morning chai', 'coastal monkeys', 'sunrise birds',
+      'clay trinkets', 'lake camper', 'orange study', 'purple room',
+      'drawn case', 'green canopy', 'meadow bus', 'diet coke'
+    ];
+
+    let trailEnabled = true;
+    let trailIdx = 0;
+    let lastX = -999, lastY = -999;
+    let zCounter = 10;
+
+    function spawnTrailCard(clientX, clientY) {
+      if (!trailEnabled || !hero || !trailLayer) return;
+      const rect = hero.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      if (x < 0 || y < 0 || x > rect.width || y > rect.height) return;
+
+      const card = document.createElement('div');
+      card.className = 'trail-card';
+      const rot = (Math.random() * 22 - 11).toFixed(1) + 'deg';
+      card.style.left = x + 'px';
+      card.style.top = y + 'px';
+      card.style.setProperty('--rot', rot);
+      card.style.zIndex = ++zCounter;
+
+      const i = trailIdx % TRAIL_POOL.length;
+      trailIdx++;
+
+      const img = document.createElement('img');
+      img.src = TRAIL_POOL[i];
+      img.alt = '';
+      img.loading = 'eager';
+
+      const cap = document.createElement('span');
+      cap.className = 'tc-cap';
+      cap.textContent = TRAIL_CAPS[i];
+
+      card.appendChild(img);
+      card.appendChild(cap);
+      trailLayer.appendChild(card);
+
+      // Trim excess nodes
+      if (trailLayer.children.length > 14) {
+        trailLayer.removeChild(trailLayer.firstChild);
+      }
+
+      requestAnimationFrame(() => {
+        card.classList.add('is-in');
+      });
+
+      setTimeout(() => {
+        card.classList.remove('is-in');
+        card.classList.add('is-out');
+        setTimeout(() => card.remove(), 860);
+      }, 950);
+    }
+
+    hero.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      if (Math.hypot(dx, dy) > 84) {
+        lastX = e.clientX;
+        lastY = e.clientY;
+        spawnTrailCard(e.clientX, e.clientY);
+      }
+    });
+
+    hero.addEventListener('click', (e) => {
+      if (e.target.closest('a, button')) return;
+      spawnTrailCard(e.clientX, e.clientY);
+    });
+
+    trailToggle.addEventListener('click', () => {
+      trailEnabled = !trailEnabled;
+      trailToggle.classList.toggle('is-off', !trailEnabled);
+      trailToggle.setAttribute('aria-pressed', String(trailEnabled));
+      trailToggleLabel.textContent = trailEnabled ? 'Photo trail: on' : 'Photo trail: off';
+      if (!trailEnabled) trailLayer.innerHTML = '';
+    });
+
+    // Subtle welcome burst on load so viewers immediately discover the photo trail
+    setTimeout(() => {
+      if (!trailEnabled) return;
+      const rect = hero.getBoundingClientRect();
+      if (rect.width > 640) {
+        spawnTrailCard(rect.left + rect.width * 0.80, rect.top + rect.height * 0.34);
+        setTimeout(() => spawnTrailCard(rect.left + rect.width * 0.88, rect.top + rect.height * 0.56), 220);
+        setTimeout(() => spawnTrailCard(rect.left + rect.width * 0.77, rect.top + rect.height * 0.69), 440);
+      }
+    }, 550);
+
+    // ── 2. RECORD-PLAYING SHELF ──
+    const shelfEl = document.getElementById('recordShelf');
+    const deckEl = document.getElementById('turntableDeck');
+    const vinylDisc = document.getElementById('vinylDisc');
+    const vinylLabelImg = document.getElementById('vinylLabelImg');
+    const tonearm = document.getElementById('tonearm');
+    const eqBars = document.getElementById('eqBars');
+    const npSide = document.getElementById('npSide');
+    const npTitle = document.getElementById('npTitle');
+    const npMeta = document.getElementById('npMeta');
+    const npStory = document.getElementById('npStory');
+    const npThumbs = document.getElementById('npThumbs');
+    const npLink = document.getElementById('npLink');
+    const npPlayToggle = document.getElementById('npPlayToggle');
+    const npPrev = document.getElementById('npPrev');
+    const npNext = document.getElementById('npNext');
+
+    let activeRecordIdx = 0;
+    let isSpinning = true;
+
+    function buildShelf() {
+      shelfEl.innerHTML = '';
+      RECORDS.forEach((rec, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sleeve' + (i === activeRecordIdx ? ' is-active' : '');
+        btn.style.setProperty('--sl-color', rec.color);
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(i === activeRecordIdx));
+        btn.innerHTML = `
+          <div class="sleeve-box">
+            <span class="sleeve-vinyl" aria-hidden="true"></span>
+            <div class="sleeve-art">
+              <span class="sleeve-num">${rec.num}</span>
+              <img src="${rec.cover}" alt="${rec.title}">
+            </div>
+          </div>
+          <span class="sleeve-title">${rec.title}</span>
+          <span class="sleeve-sub">${rec.sub}</span>
+        `;
+        btn.addEventListener('click', () => {
+          tickSound();
+          selectRecord(i, true);
+        });
+        shelfEl.appendChild(btn);
+      });
+    }
+
+    function setSpinState(spinning) {
+      isSpinning = spinning;
+      vinylDisc.classList.toggle('is-paused', !spinning);
+      eqBars.classList.toggle('is-paused', !spinning);
+      tonearm.classList.toggle('is-lifted', !spinning);
+      npPlayToggle.textContent = spinning ? '❚❚' : '▶';
+    }
+
+    function selectRecord(idx, animate = false) {
+      activeRecordIdx = (idx + RECORDS.length) % RECORDS.length;
+      const rec = RECORDS[activeRecordIdx];
+
+      shelfEl.querySelectorAll('.sleeve').forEach((el, i) => {
+        el.classList.toggle('is-active', i === activeRecordIdx);
+        el.setAttribute('aria-selected', String(i === activeRecordIdx));
+      });
+
+      const apply = () => {
+        deckEl.style.setProperty('--deck-accent', rec.color);
+        deckEl.style.setProperty('--deck-glow', rec.glow);
+        vinylLabelImg.src = rec.cover;
+        vinylLabelImg.alt = rec.title;
+        npSide.textContent = rec.side;
+        npTitle.textContent = rec.title;
+        npMeta.textContent = rec.meta;
+        npStory.textContent = rec.story;
+
+        npThumbs.innerHTML = '';
+        rec.thumbs.forEach(t => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'np-thumb';
+          btn.innerHTML = `<img src="${t.src}" alt="${t.title}"><span class="step-tag">${t.tag}</span>`;
+          btn.addEventListener('click', () => openLightboxSingle(t.src, t.title, rec.title));
+          npThumbs.appendChild(btn);
+        });
+
+        npLink.textContent = rec.linkText;
+        if (rec.href) {
+          npLink.href = rec.href;
+          npLink.onclick = null;
+        } else {
+          npLink.href = '#archive';
+          npLink.onclick = (e) => {
+            e.preventDefault();
+            applyFilter(rec.filterJump || 'all');
+            document.getElementById('archive').scrollIntoView({ behavior: 'smooth' });
+          };
+        }
+
+        if (animate) {
+          vinylDisc.classList.remove('is-switching');
+          setSpinState(true);
+        }
+      };
+
+      if (animate) {
+        tonearm.classList.add('is-lifted');
+        vinylDisc.classList.add('is-switching');
+        setTimeout(apply, 240);
+      } else {
+        apply();
+      }
+    }
+
+    npPlayToggle.addEventListener('click', () => {
+      tickSound();
+      setSpinState(!isSpinning);
+    });
+    npPrev.addEventListener('click', () => {
+      tickSound();
+      selectRecord(activeRecordIdx - 1, true);
+    });
+    npNext.addEventListener('click', () => {
+      tickSound();
+      selectRecord(activeRecordIdx + 1, true);
+    });
+
+    buildShelf();
+    selectRecord(0, false);
+
+    // ── 3. FULL GALLERY + FILTER + LIGHTBOX ──
+    const galleryEl = document.getElementById('artGallery');
+    const filterBar = document.getElementById('filterBar');
+    let currentFilter = 'all';
+    let visibleList = [...ARTWORKS];
+    let lbIdx = 0;
+
+    function renderGallery() {
+      galleryEl.innerHTML = '';
+      ARTWORKS.forEach((art, i) => {
+        const fig = document.createElement('figure');
+        fig.className = 'art-item';
+        fig.dataset.cat = art.cat;
+        fig.innerHTML = `
+          <img src="${art.src}" alt="${art.title}" loading="lazy">
+          <figcaption class="art-cap">
+            <strong>${art.title}</strong>
+            <span>${art.label}</span>
+          </figcaption>
+        `;
+        fig.addEventListener('click', () => {
+          tickSound();
+          visibleList = currentFilter === 'all'
+            ? ARTWORKS
+            : ARTWORKS.filter(a => a.cat === currentFilter);
+          lbIdx = visibleList.findIndex(a => a.src === art.src);
+          openLightboxIndex(lbIdx);
+        });
+        galleryEl.appendChild(fig);
+      });
+    }
+
+    function applyFilter(cat) {
+      currentFilter = cat;
+      filterBar.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.toggle('is-active', b.dataset.filter === cat);
+      });
+      galleryEl.querySelectorAll('.art-item').forEach(el => {
+        el.classList.toggle('is-hidden', cat !== 'all' && el.dataset.cat !== cat);
+      });
+    }
+
+    filterBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      tickSound();
+      applyFilter(btn.dataset.filter);
+    });
+
+    renderGallery();
+
+    // Lightbox logic
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbMeta = document.getElementById('lbMeta');
+    const lbClose = document.getElementById('lbClose');
+    const lbPrev = document.getElementById('lbPrev');
+    const lbNext = document.getElementById('lbNext');
+
+    function openLightboxIndex(i) {
+      if (!visibleList.length) return;
+      lbIdx = (i + visibleList.length) % visibleList.length;
+      const item = visibleList[lbIdx];
+      lbImg.src = item.src;
+      lbImg.alt = item.title;
+      lbTitle.textContent = item.title;
+      lbMeta.textContent = item.label || '';
+      lbPrev.style.display = visibleList.length > 1 ? 'inline-flex' : 'none';
+      lbNext.style.display = visibleList.length > 1 ? 'inline-flex' : 'none';
+      lightbox.classList.add('is-open');
+    }
+
+    function openLightboxSingle(src, title, meta) {
+      visibleList = [{ src, title, label: meta }];
+      openLightboxIndex(0);
+    }
+
+    function closeLightbox() { lightbox.classList.remove('is-open'); }
+    lbClose.addEventListener('click', closeLightbox);
+    lbPrev.addEventListener('click', () => openLightboxIndex(lbIdx - 1));
+    lbNext.addEventListener('click', () => openLightboxIndex(lbIdx + 1));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') openLightboxIndex(lbIdx - 1);
+      if (e.key === 'ArrowRight') openLightboxIndex(lbIdx + 1);
+    });
+
+    // ── 4. 150-WORD BIO COPY & EXACT WORD COUNT ──
+    const bioTextEl = document.getElementById('bioText');
+    const bioWordCountEl = document.getElementById('bioWordCount');
+    const copyBioBtn = document.getElementById('copyBioBtn');
+
+    if (bioTextEl) {
+      const words = bioTextEl.textContent.trim().split(/\s+/).filter(Boolean).length;
+      bioWordCountEl.textContent = words + ' words';
+    }
+    copyBioBtn.addEventListener('click', () => {
+      tickSound();
+      copyText(bioTextEl.textContent.trim(), '150-word answer copied ✓');
+      copyBioBtn.classList.add('is-copied');
+      copyBioBtn.textContent = 'Copied ✓';
+      setTimeout(() => {
+        copyBioBtn.classList.remove('is-copied');
+        copyBioBtn.textContent = 'Copy answer to clipboard';
+      }, 2000);
+    });
+
+    // ── 5. Footer Copy Email ──
+    document.getElementById('footerCopyEmail').addEventListener('click', () => {
+      tickSound();
+      copyText('saumyadimri28@gmail.com', 'saumyadimri28@gmail.com copied ✓');
+    });
+  })();
+  </script>
+</body>
+</html>
