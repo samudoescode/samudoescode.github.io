@@ -674,6 +674,42 @@
       transition: border-color 0.15s ease, background 0.15s ease;
     }
     .np-ctrl-btn:hover { border-color: var(--deck-accent, var(--purple)); background: rgba(255,255,255,0.08); }
+    .deck-music-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--rule-strong);
+      background: rgba(255,255,255,0.05);
+      color: var(--ink-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 6px;
+      transition: all 0.2s ease;
+    }
+    .deck-music-btn:hover {
+      border-color: var(--deck-accent, var(--purple));
+      color: #fff;
+      background: rgba(255,255,255,0.1);
+    }
+    .deck-music-btn.is-playing {
+      border-color: var(--deck-accent, var(--purple));
+      color: var(--deck-accent, var(--purple));
+      background: rgba(255,255,255,0.08);
+      box-shadow: 0 0 14px var(--deck-glow, rgba(145,115,215,0.35));
+    }
+    .deck-music-btn .slash {
+      position: absolute;
+      width: 22px;
+      height: 2px;
+      background: #ef4444;
+      border-radius: 2px;
+      transform: rotate(-45deg);
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .deck-music-btn.is-playing .slash { opacity: 0; }
 
     .np-title {
       font-family: var(--font-serif);
@@ -1442,6 +1478,14 @@
               <button class="np-ctrl-btn" id="npPrev" type="button" aria-label="Previous record" title="Previous">←</button>
               <button class="np-ctrl-btn" id="npPlayToggle" type="button" aria-label="Pause or play vinyl" title="Pause / Play">❚❚</button>
               <button class="np-ctrl-btn" id="npNext" type="button" aria-label="Next record" title="Next">→</button>
+              <button class="deck-music-btn" id="deckMusicBtn" type="button" aria-label="Turn music on" title="Turn music on">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18V5l12-2v13"></path>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+                <span class="slash" aria-hidden="true"></span>
+              </button>
             </div>
           </div>
 
@@ -1640,7 +1684,7 @@
   <section class="sec" id="archive">
     <div class="container">
       <div class="sec-marker">
-        <span class="sec-eyebrow">06 · Body of Work (30 Pieces)</span>
+        <span class="sec-eyebrow">06 · Body of Work (41 Pieces)</span>
         <span class="sec-line"></span>
       </div>
       <h2 class="sec-title">Made this semester.</h2>
@@ -1649,12 +1693,12 @@
       </p>
 
       <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter artworks">
-        <button class="filter-btn is-active" data-filter="all" type="button">All (30)</button>
-        <button class="filter-btn" data-filter="tapestry" type="button">Tapestry (4)</button>
-        <button class="filter-btn" data-filter="clay" type="button">Clay (2)</button>
+        <button class="filter-btn is-active" data-filter="all" type="button">All (41)</button>
+        <button class="filter-btn" data-filter="tapestry" type="button">Tapestry &amp; Textile (5)</button>
+        <button class="filter-btn" data-filter="clay" type="button">Clay (3)</button>
         <button class="filter-btn" data-filter="travel" type="button">Travel &amp; Watercolor (6)</button>
-        <button class="filter-btn" data-filter="digital" type="button">Wallpapers (11)</button>
-        <button class="filter-btn" data-filter="sketch" type="button">Sketch &amp; Paint (7)</button>
+        <button class="filter-btn" data-filter="digital" type="button">Wallpapers (16)</button>
+        <button class="filter-btn" data-filter="sketch" type="button">Sketch &amp; Paint (11)</button>
       </div>
 
       <div class="masonry" id="artGallery"></div>
@@ -1720,15 +1764,17 @@
 
     // Complete catalog of all 30 artworks
     const ARTWORKS = [
-      // Tapestry (4)
+      // Tapestry & Textile (5)
       { src: BASE + 'tapestry-final.jpg', title: 'Tiger Tapestry (Final)', cat: 'tapestry', label: 'Tapestry · Finished Piece' },
       { src: BASE + 'tapestry-wip-3.jpg', title: 'Layering Stripes & Cobalt', cat: 'tapestry', label: 'Tapestry · Stage 03' },
       { src: BASE + 'tapestry-wip-2.jpg', title: 'Palette Table Progress', cat: 'tapestry', label: 'Tapestry · Stage 02' },
       { src: BASE + 'tapestry-wip-1.jpg', title: 'Canvas Outline & First Washes', cat: 'tapestry', label: 'Tapestry · Stage 01' },
+      { src: BASE + 'textile-pumpkin-embroidery.jpg', title: 'Embroidered Pumpkin Stitch', cat: 'tapestry', label: 'Textile · Hand Embroidery' },
 
-      // Clay (2)
+      // Clay (3)
       { src: BASE + 'clay-rainbow-charm.jpg', title: 'Glossy Rainbow Clay Charm', cat: 'clay', label: 'Whimsical Clay · Hand-Painted' },
       { src: BASE + 'clay-trinkets.jpg', title: 'Trinket Table — Stars, Fish & Charms', cat: 'clay', label: 'Whimsical Clay · Collection' },
+      { src: BASE + 'clay-frames-bracelet.jpg', title: 'Clay Frames, Tray & Beaded Bracelet', cat: 'clay', label: 'Whimsical Clay · Objects' },
 
       // Travel & Watercolor (6)
       { src: BASE + 'watercolor-mountains.jpg', title: 'Alpine Stream & Snow Peaks', cat: 'travel', label: 'Travel Watercolor · Sketchbook' },
@@ -1738,9 +1784,14 @@
       { src: BASE + 'watercolor-highway-bus.jpg', title: 'Tree-Lined Highway Study', cat: 'travel', label: 'Travel Watercolor · Sketchbook' },
       { src: BASE + 'watercolor-desk-flatlay.jpg', title: 'Travel Pages & Journal Desk', cat: 'travel', label: 'Travel · Flatlay' },
 
-      // Wallpapers drawn for myself & friends (11)
+      // Wallpapers drawn for myself & friends (16)
       { src: BASE + 'digital-meadow-bus.jpg', title: 'Yellow Camper Meadow', cat: 'digital', label: 'Wallpaper · Custom Illustration' },
       { src: BASE + 'digital-garden-cottage.jpg', title: 'Garden Cottage & Pond', cat: 'digital', label: 'Wallpaper · For Friends & Me' },
+      { src: BASE + 'wallpaper-patio-pond.jpg', title: 'Patio Chairs & Pond', cat: 'digital', label: 'Wallpaper · For Friends & Me' },
+      { src: BASE + 'wallpaper-willow-hammock.jpg', title: 'Willow Trees & Hammock', cat: 'digital', label: 'Wallpaper · For Friends & Me' },
+      { src: BASE + 'wallpaper-sunlit-branches.jpg', title: 'Sunlit Branches Against Sky', cat: 'digital', label: 'Wallpaper · For Friends & Me' },
+      { src: BASE + 'wallpaper-birthday-ramen.jpg', title: 'Birthday Cake & Ramen Table', cat: 'digital', label: 'Wallpaper · For Friends & Me' },
+      { src: BASE + 'wallpaper-lemons-tile.jpg', title: 'Sunlit Lemons on Tile', cat: 'digital', label: 'Wallpaper · For Friends & Me' },
       { src: BASE + 'digital-morning-chai.jpg', title: 'Morning Chai by the Window', cat: 'digital', label: 'Wallpaper · For Friends & Me' },
       { src: BASE + 'digital-camper-lake.jpg', title: 'Van by the Quiet Lake', cat: 'digital', label: 'Wallpaper · For Friends & Me' },
       { src: BASE + 'digital-birds-powerline.jpg', title: 'Birds on Wires at Sunrise', cat: 'digital', label: 'Wallpaper · For Friends & Me' },
@@ -1751,8 +1802,12 @@
       { src: BASE + 'digital-moon-tree.jpg', title: 'Night Tree & Full Moon', cat: 'digital', label: 'Wallpaper · For Friends & Me' },
       { src: BASE + 'digital-beach-portrait.jpg', title: 'Coastal Summer Study', cat: 'digital', label: 'Wallpaper · For Friends & Me' },
 
-      // Sketch & Paint (7)
+      // Sketch & Paint (11)
       { src: BASE + 'sketch-prism-rainbow.jpg', title: 'Portrait in Prism Light', cat: 'sketch', label: 'Sketch · Found Light' },
+      { src: BASE + 'sketch-dogs-pair.jpg', title: 'Dog Portrait Sketches', cat: 'sketch', label: 'Pencil Studies' },
+      { src: BASE + 'sketch-puppy.jpg', title: 'Puppy Graphite Sketch', cat: 'sketch', label: 'Pencil Study' },
+      { src: BASE + 'sketch-sculpture-bust.jpg', title: 'Classical Bust Study', cat: 'sketch', label: 'Pencil & Graphite' },
+      { src: BASE + 'sketch-figure-charcoal.jpg', title: 'Charcoal Figure Study', cat: 'sketch', label: 'Charcoal Study' },
       { src: BASE + 'sketch-charcoal-portrait.jpg', title: 'Charcoal Portrait Study', cat: 'sketch', label: 'Charcoal & Graphite' },
       { src: BASE + 'sketch-portraits-trio.jpg', title: 'Character Portrait Trio', cat: 'sketch', label: 'Pencil Studies' },
       { src: BASE + 'sketch-two-figures.jpg', title: 'Two-Figure Graphite Study', cat: 'sketch', label: 'Pencil Study' },
@@ -1780,7 +1835,8 @@
           { src: BASE + 'tapestry-wip-1.jpg', tag: '01 · Sketch', title: 'Canvas Outline & First Washes' },
           { src: BASE + 'tapestry-wip-2.jpg', tag: '02 · Palette', title: 'Palette Table Progress' },
           { src: BASE + 'tapestry-wip-3.jpg', tag: '03 · Stripes', title: 'Layering Stripes & Cobalt' },
-          { src: BASE + 'tapestry-final.jpg', tag: '04 · Final', title: 'Tiger Tapestry (Final)' }
+          { src: BASE + 'tapestry-final.jpg', tag: '04 · Final', title: 'Tiger Tapestry (Final)' },
+          { src: BASE + 'textile-pumpkin-embroidery.jpg', tag: 'Stitch', title: 'Embroidered Pumpkin Stitch' }
         ],
         linkText: 'Filter tapestry process →',
         filterJump: 'tapestry'
@@ -1819,7 +1875,8 @@
         story: 'Tiny stars, flowers, fish, beads, hearts, and a glossy hand-painted rainbow charm. Zero productivity justification — just tactile joy, bright color, and keeping my hands busy making playful objects that remind you life can have a lighter touch.',
         thumbs: [
           { src: BASE + 'clay-rainbow-charm.jpg', tag: 'Charm', title: 'Glossy Rainbow Clay Charm' },
-          { src: BASE + 'clay-trinkets.jpg', tag: 'Table', title: 'Trinket Table — Stars, Fish & Charms' }
+          { src: BASE + 'clay-trinkets.jpg', tag: 'Table', title: 'Trinket Table — Stars, Fish & Charms' },
+          { src: BASE + 'clay-frames-bracelet.jpg', tag: 'Frames', title: 'Clay Frames, Tray & Beaded Bracelet' }
         ],
         linkText: 'Filter clay works →',
         filterJump: 'clay'
@@ -1861,6 +1918,11 @@
         story: 'Custom phone and desktop wallpapers I drew for myself and my friends — soft skies, morning chai on pastel books, quiet camper vans by lakes, forest canopies, purple candlelit rooms, and rolling green meadows meant to make everyday screens feel gentler.',
         thumbs: [
           { src: BASE + 'digital-garden-cottage.jpg', tag: 'Cottage', title: 'Garden Cottage & Pond' },
+          { src: BASE + 'wallpaper-patio-pond.jpg', tag: 'Patio', title: 'Patio Chairs & Pond' },
+          { src: BASE + 'wallpaper-willow-hammock.jpg', tag: 'Willow', title: 'Willow Trees & Hammock' },
+          { src: BASE + 'wallpaper-birthday-ramen.jpg', tag: 'Ramen', title: 'Birthday Cake & Ramen Table' },
+          { src: BASE + 'wallpaper-lemons-tile.jpg', tag: 'Lemons', title: 'Sunlit Lemons on Tile' },
+          { src: BASE + 'wallpaper-sunlit-branches.jpg', tag: 'Sky', title: 'Sunlit Branches Against Sky' },
           { src: BASE + 'digital-morning-chai.jpg', tag: 'Chai', title: 'Morning Chai by the Window' },
           { src: BASE + 'digital-camper-lake.jpg', tag: 'Lake', title: 'Van by the Quiet Lake' },
           { src: BASE + 'digital-meadow-bus.jpg', tag: 'Meadow', title: 'Yellow Camper Meadow' }
@@ -1883,6 +1945,10 @@
         story: 'Expressive faces, charcoal shadows, custom hand-drawn phone cases, glass bottles, and sunlit oranges — the messy everyday studies where I practice looking closely at light, proportion, and feeling.',
         thumbs: [
           { src: BASE + 'sketch-prism-rainbow.jpg', tag: 'Prism', title: 'Portrait in Prism Light' },
+          { src: BASE + 'sketch-dogs-pair.jpg', tag: 'Dogs', title: 'Dog Portrait Sketches' },
+          { src: BASE + 'sketch-puppy.jpg', tag: 'Puppy', title: 'Puppy Graphite Sketch' },
+          { src: BASE + 'sketch-sculpture-bust.jpg', tag: 'Bust', title: 'Classical Bust Study' },
+          { src: BASE + 'sketch-figure-charcoal.jpg', tag: 'Figure', title: 'Charcoal Figure Study' },
           { src: BASE + 'sketch-charcoal-portrait.jpg', tag: 'Charcoal', title: 'Charcoal Portrait Study' },
           { src: BASE + 'sketch-phonecase.jpg', tag: 'Case', title: 'Hand-Illustrated Phone Case' },
           { src: BASE + 'paint-orange.jpg', tag: 'Orange', title: 'Orange Still Life' }
@@ -2071,6 +2137,7 @@
     const npSongText = document.getElementById('npSongText');
     const npSongLink = document.getElementById('npSongLink');
     const navMusicBtn = document.getElementById('navMusicBtn');
+    const deckMusicBtn = document.getElementById('deckMusicBtn');
     const recordYtPlayer = document.getElementById('recordYtPlayer');
 
     let activeRecordIdx = 0;
@@ -2097,11 +2164,13 @@
           }), '*');
         }
       }
-      if (navMusicBtn) {
-        navMusicBtn.classList.toggle('is-playing', isMusicOn);
-        navMusicBtn.setAttribute('aria-label', isMusicOn ? 'Turn music off' : 'Turn music on');
-        navMusicBtn.title = isMusicOn ? 'Turn music off (' + (rec ? rec.songLabel : '') + ')' : 'Turn music on';
-      }
+      const label = isMusicOn ? 'Turn music off (' + (rec ? rec.songLabel : '') + ')' : 'Turn music on';
+      [navMusicBtn, deckMusicBtn].forEach(btn => {
+        if (!btn) return;
+        btn.classList.toggle('is-playing', isMusicOn);
+        btn.setAttribute('aria-label', isMusicOn ? 'Turn music off' : 'Turn music on');
+        btn.title = label;
+      });
     }
 
     function setMusicEnabled(enabled) {
@@ -2118,12 +2187,14 @@
       }
     }
 
-    if (navMusicBtn) {
-      navMusicBtn.addEventListener('click', () => {
-        tickSound();
-        setMusicEnabled(!isMusicOn);
-      });
-    }
+    [navMusicBtn, deckMusicBtn].forEach(btn => {
+      if (btn) {
+        btn.addEventListener('click', () => {
+          tickSound();
+          setMusicEnabled(!isMusicOn);
+        });
+      }
+    });
 
     function buildShelf() {
       shelfEl.innerHTML = '';
