@@ -709,8 +709,8 @@
     }
     .record-shelf {
       display: grid;
-      grid-template-columns: repeat(7, minmax(126px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(6, minmax(136px, 1fr));
+      gap: 18px;
       padding: 26px 8px 10px;
       overflow-x: auto;
       scrollbar-width: thin;
@@ -1349,7 +1349,7 @@
       </div>
       <h2 class="sec-title">Pick a record off the shelf.</h2>
       <p class="sec-sub">
-        Seven chapters of what I actually made, researched, and collected this semester. Hover a sleeve to peek the vinyl — click to drop the needle.
+        Six chapters of what I actually made, researched, and collected this semester. Hover a sleeve to peek the vinyl — click to drop the needle.
       </p>
 
       <!-- Turntable Deck -->
@@ -1403,7 +1403,7 @@
       <!-- The Record Shelf -->
       <div class="shelf-wrap">
         <div class="shelf-label">
-          <span>Shelf · 07 Records</span>
+          <span>Shelf · 06 Records</span>
           <span>Click a sleeve to spin it</span>
         </div>
         <div class="record-shelf" id="recordShelf" role="tablist" aria-label="Record shelf"></div>
@@ -1565,7 +1565,7 @@
           <span class="bio-count" id="bioWordCount">147 words</span>
           <button class="bio-copy-btn" id="copyBioBtn" type="button">Copy answer to clipboard</button>
         </div>
-        <p class="bio-text" id="bioText">I am Saumya Dimri, an Interaction Design student at DTU who researches how places, habits, and memories stay in the body, then turns those findings into objects you can hold and interfaces you can wander through. My practice sits between behavioural UX research and slow, tactile making. On one side, I build human-centered digital systems — including my dual-mode portfolio, BookNest, Mom’s Recipe, and my extended somatic-memory study, I Was Going to Study Plants — grounded in careful observation before action. On the other, I travel, paint watercolors in pocket sketchbooks, sculpt whimsical clay trinkets, and spend weeks hand-painting fabric tapestries. Across both worlds, my goal is simple: resist sterile defaults, close the gap between imagined average users and real, vulnerable people, and make work that feels lighter, warmer, and noticeably more curious. I am now applying for graduate study in Human-Computer Interaction.</p>
+        <p class="bio-text" id="bioText">I am Saumya Dimri, an Interaction Design student at DTU who researches how places, habits, and memories stay in the body, then turns those findings into objects you can hold and interfaces you can wander through. My practice sits between behavioural UX research and slow, tactile making. On one side, I build human-centered digital systems — including BookNest, Mom’s Recipe, and my extended somatic-memory study, I Was Going to Study Plants — grounded in careful observation before action. On the other, I travel, paint watercolors in pocket sketchbooks, draw custom wallpapers for myself and friends, sculpt whimsical clay trinkets, and spend weeks hand-painting fabric tapestries. Across both worlds, my goal is simple: resist sterile defaults, close the gap between imagined average users and real, vulnerable people, and make work that feels lighter, warmer, and noticeably more curious. I am now applying for graduate study in Human-Computer Interaction.</p>
       </div>
     </div>
   </section>
@@ -1614,7 +1614,7 @@
         <button class="filter-btn" data-filter="tapestry" type="button">Tapestry (4)</button>
         <button class="filter-btn" data-filter="clay" type="button">Clay (2)</button>
         <button class="filter-btn" data-filter="travel" type="button">Travel &amp; Watercolor (6)</button>
-        <button class="filter-btn" data-filter="digital" type="button">Digital (11)</button>
+        <button class="filter-btn" data-filter="digital" type="button">Wallpapers (11)</button>
         <button class="filter-btn" data-filter="sketch" type="button">Sketch &amp; Paint (7)</button>
       </div>
 
@@ -1707,18 +1707,18 @@
       { src: BASE + 'watercolor-highway-bus.jpg', title: 'Tree-Lined Highway Study', cat: 'travel', label: 'Travel Watercolor · Sketchbook' },
       { src: BASE + 'watercolor-desk-flatlay.jpg', title: 'Travel Pages & Journal Desk', cat: 'travel', label: 'Travel · Flatlay' },
 
-      // Digital (11)
-      { src: BASE + 'digital-meadow-bus.jpg', title: 'Yellow Camper Meadow', cat: 'digital', label: 'Digital · Signature World' },
-      { src: BASE + 'digital-garden-cottage.jpg', title: 'Garden Cottage & Pond', cat: 'digital', label: 'Digital Illustration' },
-      { src: BASE + 'digital-morning-chai.jpg', title: 'Morning Chai by the Window', cat: 'digital', label: 'Digital Illustration' },
-      { src: BASE + 'digital-camper-lake.jpg', title: 'Van by the Quiet Lake', cat: 'digital', label: 'Digital Illustration' },
-      { src: BASE + 'digital-birds-powerline.jpg', title: 'Birds on Wires at Sunrise', cat: 'digital', label: 'Digital Illustration' },
-      { src: BASE + 'digital-valley-ipad.jpg', title: 'Golden Valley (Procreate WIP)', cat: 'digital', label: 'Digital · Process' },
-      { src: BASE + 'digital-forest-canopy.jpg', title: 'Looking Up Through the Canopy', cat: 'digital', label: 'Digital Illustration' },
-      { src: BASE + 'digital-purple-room.jpg', title: 'Quiet Purple Room & Candle', cat: 'digital', label: 'Digital Illustration' },
-      { src: BASE + 'digital-campus-clouds.jpg', title: 'Winding Path & Big Clouds', cat: 'digital', label: 'Digital Illustration' },
-      { src: BASE + 'digital-moon-tree.jpg', title: 'Night Tree & Full Moon', cat: 'digital', label: 'Digital Illustration' },
-      { src: BASE + 'digital-beach-portrait.jpg', title: 'Coastal Summer Study', cat: 'digital', label: 'Digital Illustration' },
+      // Wallpapers drawn for myself & friends (11)
+      { src: BASE + 'digital-meadow-bus.jpg', title: 'Yellow Camper Meadow', cat: 'digital', label: 'Wallpaper · Custom Illustration' },
+      { src: BASE + 'digital-garden-cottage.jpg', title: 'Garden Cottage & Pond', cat: 'digital', label: 'Wallpaper · For Friends & Me' },
+      { src: BASE + 'digital-morning-chai.jpg', title: 'Morning Chai by the Window', cat: 'digital', label: 'Wallpaper · For Friends & Me' },
+      { src: BASE + 'digital-camper-lake.jpg', title: 'Van by the Quiet Lake', cat: 'digital', label: 'Wallpaper · For Friends & Me' },
+      { src: BASE + 'digital-birds-powerline.jpg', title: 'Birds on Wires at Sunrise', cat: 'digital', label: 'Wallpaper · For Friends & Me' },
+      { src: BASE + 'digital-valley-ipad.jpg', title: 'Golden Valley (Procreate WIP)', cat: 'digital', label: 'Wallpaper · Process' },
+      { src: BASE + 'digital-forest-canopy.jpg', title: 'Looking Up Through the Canopy', cat: 'digital', label: 'Wallpaper · For Friends & Me' },
+      { src: BASE + 'digital-purple-room.jpg', title: 'Quiet Purple Room & Candle', cat: 'digital', label: 'Wallpaper · For Friends & Me' },
+      { src: BASE + 'digital-campus-clouds.jpg', title: 'Winding Path & Big Clouds', cat: 'digital', label: 'Wallpaper · For Friends & Me' },
+      { src: BASE + 'digital-moon-tree.jpg', title: 'Night Tree & Full Moon', cat: 'digital', label: 'Wallpaper · For Friends & Me' },
+      { src: BASE + 'digital-beach-portrait.jpg', title: 'Coastal Summer Study', cat: 'digital', label: 'Wallpaper · For Friends & Me' },
 
       // Sketch & Paint (7)
       { src: BASE + 'sketch-prism-rainbow.jpg', title: 'Portrait in Prism Light', cat: 'sketch', label: 'Sketch · Found Light' },
@@ -1764,10 +1764,7 @@
         glow: 'rgba(103, 232, 150, 0.18)',
         story: 'My anchor research project on somatic memory and emotional geography — tracking conditioned emotional responses across place, sound, and lived experience. I kept pushing the research further this semester and wrapped up the extended paper alongside the interactive scrollytelling piece.',
         thumbs: [
-          { src: 'assets/I was going to study plants/plant.jpeg', tag: 'Cover', title: 'I Was Going to Study Plants' },
-          { src: BASE + 'digital-forest-canopy.jpg', tag: 'Study', title: 'Looking Up Through the Canopy' },
-          { src: BASE + 'watercolor-mountains.jpg', tag: 'Field', title: 'Alpine Stream & Snow Peaks' },
-          { src: BASE + 'sketch-prism-rainbow.jpg', tag: 'Light', title: 'Portrait in Prism Light' }
+          { src: 'assets/I was going to study plants/plant.jpeg', tag: 'Cover', title: 'I Was Going to Study Plants' }
         ],
         linkText: 'Open interactive Study Plants ↗',
         href: 'dataviz.html'
@@ -1813,21 +1810,21 @@
       {
         id: 'digital',
         num: '05',
-        side: 'TRACK 05 · SIDE B · DIGITAL',
-        title: 'Digital Dreamscapes',
-        sub: 'Procreate Art',
+        side: 'TRACK 05 · SIDE B · WALLPAPERS',
+        title: 'Hand-Drawn Wallpapers',
+        sub: 'For Me & Friends',
         cover: BASE + 'digital-garden-cottage.jpg',
-        meta: 'Primary × Secondary · Illustration & Atmosphere',
+        meta: 'Primary Practice · Digital Illustration · Personal Gifts',
         color: '#4AA7DD',
         glow: 'rgba(74, 167, 221, 0.2)',
-        story: 'Soft skies, morning chai on pastel books, quiet camper vans by lakes, and rolling green meadows that literally became the wallpaper of my desktop portfolio. Digital art where nostalgia meets warm light.',
+        story: 'Custom phone and desktop wallpapers I drew for myself and my friends — soft skies, morning chai on pastel books, quiet camper vans by lakes, forest canopies, purple candlelit rooms, and rolling green meadows meant to make everyday screens feel gentler.',
         thumbs: [
-          { src: BASE + 'digital-meadow-bus.jpg', tag: 'Meadow', title: 'Yellow Camper Meadow' },
           { src: BASE + 'digital-garden-cottage.jpg', tag: 'Cottage', title: 'Garden Cottage & Pond' },
           { src: BASE + 'digital-morning-chai.jpg', tag: 'Chai', title: 'Morning Chai by the Window' },
-          { src: BASE + 'digital-camper-lake.jpg', tag: 'Lake', title: 'Van by the Quiet Lake' }
+          { src: BASE + 'digital-camper-lake.jpg', tag: 'Lake', title: 'Van by the Quiet Lake' },
+          { src: BASE + 'digital-meadow-bus.jpg', tag: 'Meadow', title: 'Yellow Camper Meadow' }
         ],
-        linkText: 'Filter digital art →',
+        linkText: 'Filter wallpapers →',
         filterJump: 'digital'
       },
       {
@@ -1849,25 +1846,6 @@
         ],
         linkText: 'Filter sketches & paint →',
         filterJump: 'sketch'
-      },
-      {
-        id: 'portfolio',
-        num: '07',
-        side: 'TRACK 07 · BONUS TRACK · WEB',
-        title: 'The Dual-Mode Portfolio',
-        sub: 'HCI & Code',
-        cover: BASE + 'digital-meadow-bus.jpg',
-        meta: 'Secondary Practice · Live Brand System · HTML/CSS/JS',
-        color: '#9173D7',
-        glow: 'rgba(145, 115, 215, 0.24)',
-        story: 'Built as two halves of the same brain: a crisp black-and-purple editorial scroll site for clarity, and a nostalgic hand-drawn desktop meadow with custom cursors, brown line-art icons, and tactile click sounds for wonder.',
-        thumbs: [
-          { src: BASE + 'digital-meadow-bus.jpg', tag: 'Desktop', title: 'Yellow Camper Meadow' },
-          { src: 'assets/booknest/hero.png', tag: 'BookNest', title: 'BookNest Case Study' },
-          { src: 'assets/about-samu.jpg', tag: 'About', title: 'Saumya Dimri' }
-        ],
-        linkText: 'Launch Desktop Mode ✦',
-        href: 'index.html?view=desktop'
       }
     ];
 
