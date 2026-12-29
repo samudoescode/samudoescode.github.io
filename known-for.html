@@ -143,6 +143,66 @@
       background: var(--purple);
       border-color: var(--purple);
     }
+    .nav-music-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--rule-strong);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink-soft);
+      margin-left: 4px;
+      transition: all 0.2s ease;
+    }
+    .nav-music-btn:hover {
+      border-color: var(--purple);
+      color: #fff;
+      background: rgba(145, 115, 215, 0.16);
+    }
+    .nav-music-btn.is-playing {
+      border-color: var(--purple);
+      color: var(--purple);
+      background: rgba(145, 115, 215, 0.16);
+      box-shadow: 0 0 14px rgba(145, 115, 215, 0.35);
+    }
+    .nav-music-btn .slash {
+      position: absolute;
+      width: 22px;
+      height: 2px;
+      background: #ef4444;
+      border-radius: 2px;
+      transform: rotate(-45deg);
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .nav-music-btn.is-playing .slash { opacity: 0; }
+    .np-song-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      width: fit-content;
+    }
+    .np-song-row .song-dot {
+      color: var(--deck-accent, var(--purple));
+    }
+    .np-song-row a {
+      color: var(--deck-accent, var(--purple));
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .np-song-row a:hover { text-decoration: underline; }
     @media (max-width: 780px) {
       .nav-hide-sm { display: none !important; }
       .nav-cap-tag { display: none; }
@@ -1286,9 +1346,20 @@
         <a href="#plants" class="nav-hide-sm">Plants</a>
         <a href="#archive" class="nav-hide-sm">Archive</a>
         <a href="index.html" class="nav-pill">Portfolio ↗</a>
+        <button class="nav-music-btn" id="navMusicBtn" type="button" aria-label="Turn music on" title="Turn music on">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+          <span class="slash" aria-hidden="true"></span>
+        </button>
       </nav>
     </div>
   </header>
+
+  <!-- Hidden YouTube Audio Player for Record Shelf -->
+  <iframe id="recordYtPlayer" width="1" height="1" style="position:fixed;left:-9999px;top:0;opacity:0;pointer-events:none;" allow="autoplay; encrypted-media" title="Record player soundtrack"></iframe>
 
   <!-- ───────── HERO WITH PHOTO TRAIL ───────── -->
   <section class="hero" id="hero">
@@ -1304,11 +1375,11 @@
 
       <h1 class="hero-kicker">
         KNOWN FOR
-        <span class="hero-blank">making feelings tangible.</span>
+        <span class="hero-blank">playing with reality.</span>
       </h1>
 
       <p class="hero-lead">
-        I research how places, habits, and memories stay in the body — then turn them into whimsical clay things, hand-painted tapestries, pocket travel watercolors, and playful digital worlds.
+        I make things I love and want other people to love too: little worlds, odd objects and experiences that bend the everyday into something freer and more whimsical.
       </p>
 
       <div class="hero-actions">
@@ -1375,7 +1446,12 @@
           </div>
 
           <h3 class="np-title" id="npTitle">The Tiger Tapestry</h3>
-          <div class="np-meta" id="npMeta">Primary Practice · Fabric Paint &amp; Canvas · Weeks in the Making</div>
+          <div class="np-meta" id="npMeta">Secondary Practice · Hand-Painted Canvas · Weeks in the Making</div>
+          <div class="np-song-row">
+            <span class="song-dot">♪</span>
+            <span id="npSongText">Portrait of a Time — Peter Cat Recording Co.</span>
+            <a id="npSongLink" href="https://www.youtube.com/watch?v=TvpJWAx_NkY" target="_blank" rel="noopener">↗</a>
+          </div>
           <p class="np-story" id="npStory"></p>
 
           <div class="np-thumbs" id="npThumbs"></div>
@@ -1407,13 +1483,25 @@
         <span class="sec-line"></span>
       </div>
       <h2 class="sec-title">Not just "designer."</h2>
-      <p class="sec-sub">
-        The brief asked me to niche down: one primary practice, one secondary practice, and a clear visual system under my own name.
-      </p>
 
       <div class="practice-grid">
         <article class="practice-card is-primary">
           <span class="p-badge">Primary Practice</span>
+          <h3>Research-Led Interaction Design &amp; HCI</h3>
+          <p>
+            Treating friction, habit, and emotional memory as design problems instead of personal failings — grounded in field observation, qualitative research, and playful digital systems.
+          </p>
+          <div class="tag-row">
+            <span class="chip">Somatic &amp; UX research</span>
+            <span class="chip">Interactive scrollytelling</span>
+            <span class="chip">Digital worlds</span>
+            <span class="chip">Flows &amp; prototypes</span>
+            <span class="chip">HTML / CSS / JS</span>
+          </div>
+        </article>
+
+        <article class="practice-card">
+          <span class="p-badge secondary">Secondary Practice</span>
           <h3>Tactile Storytelling &amp; Visual Making</h3>
           <p>
             Turning small emotional observations and places I travel through into physical, whimsical things — slow work with real texture, repeat, and fingerprint marks.
@@ -1425,21 +1513,6 @@
             <span class="chip">Portraits &amp; ink</span>
             <span class="chip">Pattern &amp; texture</span>
             <span class="chip">Printed zines</span>
-          </div>
-        </article>
-
-        <article class="practice-card">
-          <span class="p-badge secondary">Secondary Practice</span>
-          <h3>Research-Led Interaction Design &amp; HCI</h3>
-          <p>
-            Treating friction, habit, and emotional memory as design problems instead of personal failings — grounded in field observation, qualitative research, and playful digital systems.
-          </p>
-          <div class="tag-row">
-            <span class="chip">Somatic &amp; UX research</span>
-            <span class="chip">Interactive scrollytelling</span>
-            <span class="chip">Digital worlds</span>
-            <span class="chip">Flows &amp; prototypes</span>
-            <span class="chip">HTML / CSS / JS</span>
           </div>
         </article>
       </div>
@@ -1487,14 +1560,14 @@
       <div class="manifesto-grid">
         <article class="m-card">
           <span class="m-num">01 · OBSERVATION</span>
-          <h3>Observe before acting.</h3>
+          <h3>Better at observing than i think</h3>
           <p>
             Good design starts by paying attention — watching how people actually move through a space, a habit, or a screen before jumping in to shape it.
           </p>
         </article>
         <article class="m-card">
           <span class="m-num">02 · CURIOSITY</span>
-          <h3>Leave room for unasked questions.</h3>
+          <h3>dont forget creation</h3>
           <p>
             I want to build work that invites discovery — pocket sketchbooks, small objects, and playful digital experiences that don't try to optimize away wonder.
           </p>
@@ -1596,9 +1669,6 @@
         <span class="sec-line"></span>
       </div>
       <h2 class="sec-title">Keep wandering.</h2>
-      <p class="sec-sub">
-        Next up: HCI Masters applications, continuing to make physical objects in public, and turning my SOP into the video essay we spoke about.
-      </p>
 
       <div class="next-grid">
         <a href="index.html" class="next-card">
@@ -1700,9 +1770,11 @@
         title: 'The Tiger Tapestry',
         sub: 'Fabric Paint',
         cover: BASE + 'tapestry-final.jpg',
-        meta: 'Primary Practice · Hand-Painted Canvas · Weeks in the Making',
+        meta: 'Secondary Practice · Hand-Painted Canvas · Weeks in the Making',
         color: '#E38A35',
         glow: 'rgba(227, 138, 53, 0.22)',
+        ytId: 'TvpJWAx_NkY',
+        songLabel: 'Portrait of a Time — Peter Cat Recording Co.',
         story: 'Taped to my wall for weeks, painted layer by layer with orange, cobalt blue stripes, teal, and deep purple. Slow material work taught me the exact opposite of rushing for an algorithm — staying with one surface until the patterns and textures come alive.',
         thumbs: [
           { src: BASE + 'tapestry-wip-1.jpg', tag: '01 · Sketch', title: 'Canvas Outline & First Washes' },
@@ -1720,9 +1792,11 @@
         title: 'I Was Going to Study Plants',
         sub: 'Somatic Study',
         cover: 'assets/I was going to study plants/plant.jpeg',
-        meta: 'Secondary Practice · Extended Research · Same Faculty',
+        meta: 'Primary Practice · Extended Research · Same Faculty',
         color: '#67E896',
         glow: 'rgba(103, 232, 150, 0.18)',
+        ytId: 'AQo3O5LizXU',
+        songLabel: 'Teahouse — Sunset Rollercoaster',
         story: 'My anchor research project on somatic memory and emotional geography — tracking conditioned emotional responses across place, sound, and lived experience. I kept pushing the research further this semester and wrapped up the extended paper alongside the interactive scrollytelling piece.',
         thumbs: [
           { src: 'assets/I was going to study plants/plant.jpeg', tag: 'Cover', title: 'I Was Going to Study Plants' }
@@ -1737,9 +1811,11 @@
         title: 'Whimsical Clay',
         sub: 'Small Objects',
         cover: BASE + 'clay-rainbow-charm.jpg',
-        meta: 'Primary Practice · Air-Dry Clay, Paint & Gloss',
+        meta: 'Secondary Practice · Air-Dry Clay, Paint & Gloss',
         color: '#F770FC',
         glow: 'rgba(247, 112, 252, 0.18)',
+        ytId: 'jyqRnMDsC7s',
+        songLabel: 'Paradise… How Far? — The Chairs',
         story: 'Tiny stars, flowers, fish, beads, hearts, and a glossy hand-painted rainbow charm. Zero productivity justification — just tactile joy, bright color, and keeping my hands busy making playful objects that remind you life can have a lighter touch.',
         thumbs: [
           { src: BASE + 'clay-rainbow-charm.jpg', tag: 'Charm', title: 'Glossy Rainbow Clay Charm' },
@@ -1755,9 +1831,11 @@
         title: 'Travel & Sketchbooks',
         sub: 'Watercolor',
         cover: BASE + 'watercolor-mountains.jpg',
-        meta: 'Primary Practice · Pocket Watercolor · Fieldwork',
+        meta: 'Secondary Practice · Pocket Watercolor · Fieldwork',
         color: '#4DA6A3',
         glow: 'rgba(77, 166, 163, 0.22)',
+        ytId: 'ibUGJwBfZYk',
+        songLabel: 'Tire Swing — Kimya Dawson',
         story: 'Travel is where I gather raw material. Painting mountain streams, coastal monkeys, sunset city curves, and tree-lined highways on location forces me to sit still and observe before interpreting — just like good UX fieldwork.',
         thumbs: [
           { src: BASE + 'watercolor-mountains.jpg', tag: 'Peaks', title: 'Alpine Stream & Snow Peaks' },
@@ -1775,9 +1853,11 @@
         title: 'Hand-Drawn Wallpapers',
         sub: 'For Me & Friends',
         cover: BASE + 'digital-garden-cottage.jpg',
-        meta: 'Primary Practice · Digital Illustration · Personal Gifts',
+        meta: 'Secondary Practice · Digital Illustration · Personal Gifts',
         color: '#4AA7DD',
         glow: 'rgba(74, 167, 221, 0.2)',
+        ytId: '5mKX21of0sM',
+        songLabel: "What Once Was — Her's",
         story: 'Custom phone and desktop wallpapers I drew for myself and my friends — soft skies, morning chai on pastel books, quiet camper vans by lakes, forest canopies, purple candlelit rooms, and rolling green meadows meant to make everyday screens feel gentler.',
         thumbs: [
           { src: BASE + 'digital-garden-cottage.jpg', tag: 'Cottage', title: 'Garden Cottage & Pond' },
@@ -1795,9 +1875,11 @@
         title: 'Pencil, Paint & Light',
         sub: 'Portraits',
         cover: BASE + 'sketch-prism-rainbow.jpg',
-        meta: 'Primary Practice · Graphite, Charcoal, Ink & Paint',
+        meta: 'Secondary Practice · Graphite, Charcoal, Ink & Paint',
         color: '#C47B92',
         glow: 'rgba(196, 123, 146, 0.22)',
+        ytId: 'wCCu3FVIFz0',
+        songLabel: 'The Art of Driving — Black Box Recorder',
         story: 'Expressive faces, charcoal shadows, custom hand-drawn phone cases, glass bottles, and sunlit oranges — the messy everyday studies where I practice looking closely at light, proportion, and feeling.',
         thumbs: [
           { src: BASE + 'sketch-prism-rainbow.jpg', tag: 'Prism', title: 'Portrait in Prism Light' },
@@ -1986,9 +2068,62 @@
     const npPlayToggle = document.getElementById('npPlayToggle');
     const npPrev = document.getElementById('npPrev');
     const npNext = document.getElementById('npNext');
+    const npSongText = document.getElementById('npSongText');
+    const npSongLink = document.getElementById('npSongLink');
+    const navMusicBtn = document.getElementById('navMusicBtn');
+    const recordYtPlayer = document.getElementById('recordYtPlayer');
 
     let activeRecordIdx = 0;
     let isSpinning = true;
+    let isMusicOn = false;
+    let loadedYtId = null;
+
+    function syncMusicPlayer() {
+      const rec = RECORDS[activeRecordIdx];
+      if (!recordYtPlayer) return;
+      if (isMusicOn && rec && rec.ytId) {
+        if (loadedYtId !== rec.ytId) {
+          loadedYtId = rec.ytId;
+          recordYtPlayer.src = `https://www.youtube.com/embed/${rec.ytId}?autoplay=1&loop=1&playlist=${rec.ytId}&enablejsapi=1`;
+        } else if (recordYtPlayer.contentWindow) {
+          recordYtPlayer.contentWindow.postMessage(JSON.stringify({
+            event: 'command', func: 'playVideo', args: []
+          }), '*');
+        }
+      } else {
+        if (recordYtPlayer.contentWindow && loadedYtId) {
+          recordYtPlayer.contentWindow.postMessage(JSON.stringify({
+            event: 'command', func: 'pauseVideo', args: []
+          }), '*');
+        }
+      }
+      if (navMusicBtn) {
+        navMusicBtn.classList.toggle('is-playing', isMusicOn);
+        navMusicBtn.setAttribute('aria-label', isMusicOn ? 'Turn music off' : 'Turn music on');
+        navMusicBtn.title = isMusicOn ? 'Turn music off (' + (rec ? rec.songLabel : '') + ')' : 'Turn music on';
+      }
+    }
+
+    function setMusicEnabled(enabled) {
+      isMusicOn = enabled;
+      if (enabled && !isSpinning) {
+        setSpinState(true);
+      }
+      syncMusicPlayer();
+      const rec = RECORDS[activeRecordIdx];
+      if (enabled && rec) {
+        showToast('♪ Now playing: ' + rec.songLabel);
+      } else if (!enabled) {
+        showToast('Music turned off');
+      }
+    }
+
+    if (navMusicBtn) {
+      navMusicBtn.addEventListener('click', () => {
+        tickSound();
+        setMusicEnabled(!isMusicOn);
+      });
+    }
 
     function buildShelf() {
       shelfEl.innerHTML = '';
@@ -2044,6 +2179,9 @@
         npTitle.textContent = rec.title;
         npMeta.textContent = rec.meta;
         npStory.textContent = rec.story;
+        if (npSongText) npSongText.textContent = rec.songLabel || '';
+        if (npSongLink && rec.ytId) npSongLink.href = 'https://www.youtube.com/watch?v=' + rec.ytId;
+        if (isMusicOn) syncMusicPlayer();
 
         npThumbs.innerHTML = '';
         rec.thumbs.forEach(t => {
@@ -2085,7 +2223,14 @@
 
     npPlayToggle.addEventListener('click', () => {
       tickSound();
-      setSpinState(!isSpinning);
+      const next = !isSpinning;
+      setSpinState(next);
+      if (next && !isMusicOn) {
+        setMusicEnabled(true);
+      } else if (!next && isMusicOn) {
+        isMusicOn = false;
+        syncMusicPlayer();
+      }
     });
     npPrev.addEventListener('click', () => {
       tickSound();
